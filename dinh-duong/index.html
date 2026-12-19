@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Học dinh dưỡng</title>
+<meta name="claude:search" content="App tự học dinh dưỡng bằng tiếng Việt: các khóa về thực phẩm, người bệnh, người sau mổ, độ tuổi, tăng giảm cân và cơ quan trong cơ thể. Mỗi bài có căn bản, nguyên lý, thực hành và câu hỏi kiểm tra. Có thư viện thực đơn 7 ngày, bảng tra cứu thực phẩm, máy tính nhu cầu năng lượng và thẻ ôn. Giao diện xanh lá với đĩa ăn chia phần.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1a12);--ink:light-dark(#14231a,#e8f1ea);--mute:light-dark(#4d5e53,#a3b8a8);--leaf:light-dark(#2e7d32,#1d4d21);--leafInk:#ffffff;--soft:light-dark(#eef6ee,#16281a);--yolk:light-dark(#ffc93c,#e0ad2a);--tom:light-dark(#d93a24,#ff7a63);--panel:light-dark(#ffffff,#13231a);--line:light-dark(#d5e2d6,#2a4230);--ok:light-dark(#1f7a3a,#6fd58e);--bad:light-dark(#b3261e,#ff8a80);--rice:light-dark(#f6f1e3,#1c2a1f)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Be Vietnam Pro',system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5.5vw,52px);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(26px,3.4vw,36px);font-weight:800}
+h3{font-size:20px;font-weight:800}
+p{margin:.5em 0}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--yolk);outline-offset:2px}
+.top{background:var(--leaf);color:var(--leafInk)}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 48px;align-items:center}
+.hero .sub{color:#e3f1e3;max-width:54ch;font-size:17px}
+.stats{display:flex;flex-wrap:wrap;gap:12px 32px;margin:22px 0}
+.stat b{display:block;font-size:34px;line-height:1.05;font-weight:800}
+.stat span{font-size:14px;color:#d4ead4}
+.go{display:inline-flex;align-items:center;min-height:48px;padding:10px 20px;border-radius:999px;background:var(--yolk);color:#1d1600;font-weight:800;border:0;cursor:pointer;text-decoration:none}
+.plate{width:100%;max-width:460px;justify-self:center;aspect-ratio:1}
+.plate a{cursor:pointer}
+.plate text{font:800 15px 'Be Vietnam Pro',system-ui,sans-serif;fill:#14231a}
+.plate .sm{font-weight:600;font-size:12px}
+nav.scroll{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;padding:6px max(5vw,16px);overflow-x:auto}
+nav.scroll a{flex:none;padding:10px 14px;border-radius:999px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+nav.scroll a:hover{background:var(--soft)}
+.sub2{color:var(--mute);max-width:70ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chip{min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-size:15px;text-align:left}
+.chip[aria-pressed=true]{background:var(--leaf);color:#fff;border-color:var(--leaf)}
+.chip small{opacity:.75;margin-left:6px}
+.part{font-weight:800;color:var(--mute);font-size:14px;margin:18px 0 0}
+.courses{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-top:10px}
+.crs{display:grid;gap:6px;text-align:left;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--panel);cursor:pointer;min-height:44px}
+.crs[aria-pressed=true]{border-color:var(--leaf);box-shadow:inset 0 0 0 2px var(--leaf)}
+.crs b{font-size:16px;line-height:1.3}
+.crs span{font-size:13px;color:var(--mute)}
+.bar{height:8px;border-radius:9px;background:var(--soft);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--leaf)}
+.lsn{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:28px;margin-top:28px;align-items:start}
+.toc{display:grid;gap:4px;position:sticky;top:70px;max-height:calc(100vh - 90px);overflow:auto}
+.toc button{display:flex;gap:8px;text-align:left;padding:9px 10px;border-radius:10px;border:0;background:none;cursor:pointer;font-size:15px;line-height:1.35;min-height:44px}
+.toc button:hover{background:var(--soft)}
+.toc button[aria-current=true]{background:var(--soft);font-weight:800}
+.toc .n{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;border:1px solid var(--line)}
+.toc .d .n{background:var(--leaf);color:#fff;border-color:var(--leaf)}
+.les h2{margin-top:4px}
+.lead{font-size:19px;line-height:1.55;margin:12px 0 18px;max-width:68ch}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;border-bottom:2px solid var(--line);margin-bottom:18px}
+.tabs button{min-height:44px;padding:8px 16px;border:0;background:none;cursor:pointer;font-weight:600;border-bottom:3px solid transparent;margin-bottom:-2px}
+.tabs button[aria-selected=true]{border-bottom-color:var(--tom);font-weight:800}
+.pt{padding:14px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:6px 24px}
+.pt:first-child{border-top:0}
+.pt b{font-weight:800}
+.pt p{margin:0;max-width:70ch}
+.scroll2{overflow-x:auto;margin:18px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--soft);font-weight:800}
+.an{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.an div{padding:14px 16px;border-radius:14px}
+.an h4{margin:0 0 6px;font-size:16px}
+.an ul{margin:0;padding-left:18px}
+.an .g{background:light-dark(#e3f3e4,#173a1d)}
+.an .y{background:light-dark(#fff3cc,#3a3112)}
+.an .r{background:light-dark(#fde3de,#41201a)}
+.sai{display:grid;gap:10px;margin:16px 0}
+.sai div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 18px;padding:14px 16px;border-radius:14px;background:var(--rice)}
+.sai s{color:var(--tom);text-decoration-thickness:2px}
+.mau{margin:18px 0;padding:16px 18px;border-radius:14px;border:2px dashed var(--line)}
+.mau dl{display:grid;grid-template-columns:minmax(0,110px) minmax(0,1fr);gap:6px 16px;margin:8px 0 0}
+.mau dt{font-weight:800}.mau dd{margin:0}
+.q{padding:16px 0;border-top:1px solid var(--line)}
+.q p{font-weight:600}
+.opts{display:grid;gap:6px}
+.opts button{text-align:left;min-height:44px;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);cursor:pointer}
+.opts button.ok{border-color:var(--ok);background:light-dark(#e3f3e4,#173a1d)}
+.opts button.no{border-color:var(--bad);background:light-dark(#fde3de,#41201a)}
+.why{margin-top:8px;color:var(--mute)}
+.task{margin:20px 0;padding:16px 18px;border-radius:14px;background:var(--yolk);color:#1d1600}
+.src{font-size:14px;color:var(--mute)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.b{min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-weight:600}
+.b.p{background:var(--leaf);color:#fff;border-color:var(--leaf)}
+.alt{background:var(--rice)}
+.menu{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:28px;margin-top:20px;align-items:start}
+.mlist{display:grid;gap:8px}
+.mi{display:grid;gap:2px;text-align:left;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel);cursor:pointer;min-height:44px}
+.mi[aria-pressed=true]{border-color:var(--leaf);box-shadow:inset 0 0 0 2px var(--leaf)}
+.mi span{font-size:13px;color:var(--mute)}
+.mhead{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:end;margin:8px 0 14px}
+.big b{display:block;font-size:34px;font-weight:800;line-height:1}
+.big span{font-size:14px;color:var(--mute)}
+.days{display:flex;gap:6px;overflow-x:auto;margin:16px 0 10px}
+.days button{flex:none;min-width:64px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-weight:600}
+.days button[aria-selected=true]{background:var(--tom);border-color:var(--tom);color:#fff}
+.meal{display:grid;grid-template-columns:minmax(0,110px) minmax(0,1fr);gap:4px 16px;padding:12px 0;border-top:1px solid var(--line)}
+.meal b{font-weight:800}
+.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.panel{padding:20px;border-radius:18px;background:var(--panel);border:1px solid var(--line)}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;margin:12px 0}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:4px}
+input,select{width:100%;min-height:44px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-size:16px}
+.out{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.out div{padding:12px;border-radius:12px;background:var(--soft)}
+.out b{display:block;font-size:24px;font-weight:800}
+.out span{font-size:13px;color:var(--mute)}
+.mac{display:grid;gap:6px;margin-top:12px}
+.mac div{display:grid;grid-template-columns:90px minmax(0,1fr) 92px;gap:10px;align-items:center;font-size:14px}
+.mac i{display:block;height:14px;border-radius:7px}
+.sum li{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)}
+.sum ul{list-style:none;padding:0;margin:10px 0}
+.x{min-width:44px;min-height:44px;border:0;background:none;cursor:pointer;font-size:20px}
+.card{width:100%;min-height:190px;padding:24px;border-radius:18px;border:0;background:var(--leaf);color:#fff;font-size:20px;font-weight:600;cursor:pointer;line-height:1.45}
+.card.back{background:var(--yolk);color:#1d1600}
+.note{font-size:14px;color:var(--mute)}
+.ftools{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:14px 0}
+.ftools>div{flex:1 1 220px}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+th.sort{cursor:pointer}
+footer{padding:28px max(5vw,16px);color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:900px){.hero,.lsn,.menu,.tools{grid-template-columns:minmax(0,1fr)}.toc{position:static;max-height:none}.plate{max-width:340px}}
+@media(max-width:600px){.pt,.sai div,.meal,.mau dl{grid-template-columns:minmax(0,1fr)}.an{grid-template-columns:minmax(0,1fr)}.form,.out{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600;color:var(--mute)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band top">
+ <div class="wrap hero">
+  <div>
+   <h1>Học dinh dưỡng</h1>
+   <p class="sub" id="subCount">Kiến thức thực phẩm và cách áp dụng cho từng nhóm người. Mỗi bài đi qua căn bản, nguyên lý, thực hành rồi kiểm tra.</p>
+   <div class="stats" id="stats"></div>
+   <a class="go" id="goNext" href="#bai-hoc">Học tiếp</a>
+  </div>
+  <svg class="plate" id="plate" viewBox="0 0 400 400" role="img" aria-label="Đĩa ăn chia ba phần của app: kiến thức thực phẩm, áp dụng cho từng nhóm người, thực đơn 7 ngày">
+   <ellipse cx="206" cy="212" rx="186" ry="186" fill="#1b5e20" opacity=".45"/>
+   <circle cx="200" cy="200" r="186" fill="#fbfbf7"/>
+   <circle cx="200" cy="200" r="150" fill="#eef0ea"/>
+   <a href="#khoa-hoc" data-part="A" aria-label="Phần A, kiến thức thực phẩm">
+    <path d="M200 200 L200 56 A144 144 0 0 0 200 344 Z" fill="#7cc576"/>
+    <g fill="#3f9b3e"><ellipse cx="128" cy="150" rx="26" ry="14" transform="rotate(-30 128 150)"/><ellipse cx="110" cy="210" rx="24" ry="13" transform="rotate(20 110 210)"/><ellipse cx="148" cy="270" rx="26" ry="14" transform="rotate(-15 148 270)"/><ellipse cx="160" cy="110" rx="18" ry="10" transform="rotate(40 160 110)"/></g>
+    <circle cx="150" cy="200" r="16" fill="#e8432c"/><circle cx="170" cy="240" r="11" fill="#e8432c"/>
+    <text x="96" y="186">Phần A</text><text class="sm" x="84" y="204">Thực phẩm</text>
+   </a>
+   <a href="#khoa-hoc" data-part="B" aria-label="Phần B, áp dụng cho từng nhóm người">
+    <path d="M200 200 L200 56 A144 144 0 0 1 344 200 Z" fill="#f2d49b"/>
+    <g fill="#d9a85a"><rect x="232" y="118" width="62" height="34" rx="16"/><rect x="250" y="160" width="56" height="28" rx="14"/></g>
+    <text x="226" y="104">Phần B</text><text class="sm" x="226" y="122">Nhóm người</text>
+   </a>
+   <a href="#thuc-don" data-part="C" aria-label="Phần C, thực đơn 7 ngày">
+    <path d="M200 200 L344 200 A144 144 0 0 1 200 344 Z" fill="#fff6dc"/>
+    <g fill="#ffffff" stroke="#e7dcc0"><circle cx="246" cy="250" r="14"/><circle cx="270" cy="236" r="14"/><circle cx="262" cy="266" r="14"/><circle cx="288" cy="258" r="14"/><circle cx="244" cy="280" r="14"/><circle cx="276" cy="290" r="13"/></g>
+    <text x="222" y="322">Phần C</text><text class="sm" x="222" y="338">Thực đơn 7 ngày</text>
+   </a>
+  </svg>
+ </div>
+</header>
+<nav class="scroll" aria-label="Mục">
+ <a href="#khoa-hoc">Khóa học</a><a href="#bai-hoc">Bài đang học</a><a href="#thuc-don">Thực đơn 7 ngày</a><a href="#tra-cuu">Tra cứu thực phẩm</a><a href="#may-tinh">Máy tính</a><a href="#the-on">Thẻ ôn</a>
+</nav>
+<main>
+<section class="band" id="khoa-hoc"><div class="wrap">
+ <h2>Chọn khóa học</h2>
+ <p class="sub2">Phần A học về từng nhóm thực phẩm. Phần B áp dụng cho người bệnh, người sau mổ, từng độ tuổi, người muốn tăng hoặc giảm cân và từng cơ quan. Nên học phần A trước.</p>
+ <div id="courses"></div>
+ <div class="lsn" id="bai-hoc">
+  <div class="toc" id="toc" aria-label="Danh sách bài của khóa"></div>
+  <article class="les" id="lesson"></article>
+ </div>
+</div></section>
+
+<section class="band alt" id="thuc-don"><div class="wrap">
+ <h2>Thực đơn 7 ngày</h2>
+ <p class="sub2">Mỗi thực đơn dựng cho một người mẫu cụ thể, đủ bữa chính và bữa phụ, có cách đổi món và danh sách đi chợ cả tuần. Thực đơn cho người bệnh là mẫu để học: ca thật cần tính theo cân nặng, xét nghiệm và chỉ định của bác sĩ.</p>
+ <div class="chips" id="mFilter" role="group" aria-label="Lọc thực đơn"></div>
+ <div class="menu"><div class="mlist" id="mList"></div><div id="mView"></div></div>
+</div></section>
+
+<section class="band" id="tra-cuu"><div class="wrap">
+ <h2>Tra cứu thực phẩm</h2>
+ <p class="sub2">Giá trị trên 100 g phần ăn được, lấy xấp xỉ theo Bảng thành phần thực phẩm Việt Nam, bổ sung từ USDA khi bảng Việt Nam thiếu. Khi làm ca thật, đối chiếu bảng gốc. Bấm tiêu đề cột để sắp xếp.</p>
+ <div class="ftools">
+  <div><label for="fq">Tìm thực phẩm</label><input id="fq" type="search" placeholder="Ví dụ: cá, đậu, gạo"></div>
+  <div><label for="fg">Nhóm</label><select id="fg"></select></div>
+ </div>
+ <p class="note" id="fCount"></p>
+ <div class="scroll2"><table class="stack" id="fTable"></table></div>
+</div></section>
+
+<section class="band alt" id="may-tinh"><div class="wrap">
+ <h2>Máy tính dinh dưỡng</h2>
+ <div class="tools">
+  <div class="panel">
+   <h3>Nhu cầu năng lượng</h3>
+   <p class="note">Công thức Mifflin-St Jeor nhân hệ số vận động. Đây là ước tính cho người khỏe; người bệnh nặng dùng 25–30 kcal/kg hoặc đo nhiệt lượng gián tiếp.</p>
+   <div class="form">
+    <div><label for="cSex">Giới</label><select id="cSex"><option value="m">Nam</option><option value="f" selected>Nữ</option></select></div>
+    <div><label for="cAge">Tuổi</label><input id="cAge" type="number" inputmode="numeric" value="30" min="15" max="100"></div>
+    <div><label for="cW">Cân nặng (kg)</label><input id="cW" type="number" inputmode="decimal" value="55" min="25" max="250"></div>
+    <div><label for="cH">Chiều cao (cm)</label><input id="cH" type="number" inputmode="decimal" value="158" min="120" max="220"></div>
+    <div><label for="cAct">Vận động</label><select id="cAct"><option value="1.2">Ít vận động</option><option value="1.375" selected>Nhẹ (1–3 buổi/tuần)</option><option value="1.55">Vừa (3–5 buổi/tuần)</option><option value="1.725">Nhiều (6–7 buổi/tuần)</option><option value="1.9">Lao động nặng</option></select></div>
+    <div><label for="cGoal">Mục tiêu</label><select id="cGoal"><option value="0" selected>Giữ cân</option><option value="-500">Giảm cân (bớt 500 kcal)</option><option value="400">Tăng cân (thêm 400 kcal)</option></select></div>
+    <div><label for="cPro">Đạm (g/kg)</label><input id="cPro" type="number" inputmode="decimal" value="1.0" step="0.1" min="0.5" max="2.5"></div>
+    <div><label for="cFat">Chất béo (% năng lượng)</label><input id="cFat" type="number" inputmode="numeric" value="25" min="15" max="40"></div>
+   </div>
+   <div class="out" id="cOut"></div>
+   <div class="mac" id="cMac"></div>
+  </div>
+  <div class="panel">
+   <h3>Cộng năng lượng một bữa</h3>
+   <p class="note">Chọn món Việt thường ăn, số liệu là ước tính cho một khẩu phần hay gặp.</p>
+   <div class="form">
+    <div><label for="dSel">Món ăn</label><select id="dSel"></select></div>
+    <div><label for="dQty">Số khẩu phần</label><input id="dQty" type="number" inputmode="decimal" value="1" step="0.5" min="0.5" max="5"></div>
+   </div>
+   <button class="b p" id="dAdd" type="button">Thêm vào bữa</button>
+   <button class="b" id="dClear" type="button">Xóa hết</button>
+   <div class="sum"><ul id="dList"></ul></div>
+   <div class="out" id="dOut"></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="the-on"><div class="wrap">
+ <h2>Thẻ ôn số liệu</h2>
+ <p class="sub2">Bấm vào thẻ để lật. Thẻ đã nhớ sẽ được xếp ra sau.</p>
+ <div class="tools">
+  <div>
+   <button class="card" id="card" type="button" aria-live="polite"></button>
+   <div class="acts"><button class="b" id="cPrev" type="button">Thẻ trước</button><button class="b" id="cKnow" type="button">Đã nhớ</button><button class="b p" id="cNext" type="button">Thẻ tiếp</button></div>
+  </div>
+  <div class="panel"><h3>Tiến độ ôn</h3><p class="big" id="cardStat"></p><p class="note">Tiến độ học và ôn lưu trong trình duyệt của bạn trên máy này.</p><button class="b" id="cReset" type="button">Ôn lại từ đầu</button></div>
+ </div>
+</div></section>
+</main>
+<footer><div class="wrap">Nội dung do Claude soạn để tự học, dựa trên khuyến nghị của Viện Dinh dưỡng Quốc gia, Bộ Y tế, WHO và các hội chuyên ngành. Không thay cho tư vấn của bác sĩ. Số liệu thực phẩm là xấp xỉ.</div></footer>
+<script>var COURSES=[],MENUS=[],FOODS=[],DISHES=[],CARDS=[];</script>
+<script src="data/k01.js"></script>
+<script src="data/k01-b.js"></script>
+<script src="data/k02.js"></script>
+<script src="data/k02-b.js"></script>
+<script src="data/k03.js"></script>
+<script src="data/k03-b.js"></script>
+<script src="data/k03-c.js"></script>
+<script src="data/k04.js"></script>
+<script src="data/k04-b.js"></script>
+<script src="data/k05.js"></script>
+<script src="data/k05-b.js"></script>
+<script src="data/k06.js"></script>
+<script src="data/k06-b.js"></script>
+<script src="data/k07.js"></script>
+<script src="data/k08.js"></script>
+<script src="data/k08-b.js"></script>
+<script src="data/k09.js"></script>
+<script src="data/k10.js"></script>
+<script src="data/k11.js"></script>
+<script src="data/k11-b.js"></script>
+<script src="data/k11-c.js"></script>
+<script src="data/k12.js"></script>
+<script src="data/k12-b.js"></script>
+<script src="data/k13.js"></script>
+<script src="data/k13-b.js"></script>
+<script src="data/k14.js"></script>
+<script src="data/k14-b.js"></script>
+<script src="data/k15.js"></script>
+<script src="data/foods-b.js"></script>
+<script src="data/foods-c.js"></script>
+<script src="data/foods.js"></script>
+<script src="data/td-caotuoi.js"></script>
+<script src="data/td-daday.js"></script>
+<script src="data/td-dayth.js"></script>
+<script src="data/td-dtd.js"></script>
+<script src="data/td-gan.js"></script>
+<script src="data/td-giamcan.js"></script>
+<script src="data/td-gout.js"></script>
+<script src="data/td-khonuot.js"></script>
+<script src="data/td-mangthai.js"></script>
+<script src="data/td-momau.js"></script>
+<script src="data/td-omday.js"></script>
+<script src="data/td-saumo.js"></script>
+<script src="data/td-tangcan.js"></script>
+<script src="data/td-tha.js"></script>
+<script src="data/td-than.js"></script>
+<script src="data/td-tieuhoc.js"></script>
+<script src="data/td-tre13.js"></script>
+<script src="data/td-truongthanh.js"></script>
+<script src="app.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
