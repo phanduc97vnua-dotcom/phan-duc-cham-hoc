@@ -1,0 +1,8 @@
+// 6 chặng của app Tiếng Trung. g: ngữ pháp có ô tích ở tab Lộ trình.
+STAGES.push(
+{n:0,t:'Pinyin',lv:'Nhập môn',wk:'Tuần 1–2',goal:'Đọc được pinyin, nghe và đọc đúng 4 thanh, phân biệt các âm người Việt hay nhầm.',g:['Bốn thanh và thanh nhẹ','Thanh mẫu và vận mẫu','Cách viết ü sau j, q, x','Biến điệu: hai thanh 3, 不, 一']},
+{n:1,t:'HSK 1',lv:'HSK 1',wk:'Tuần 3–8',goal:'Chào hỏi, giới thiệu tên, quê, công việc, hỏi giờ, hỏi giá, gọi món, hỏi đường đơn giản.',g:['Câu với 是 và 有','Câu hỏi với 吗, 呢, 什么, 谁, 哪儿, 几, 多少','Lượng từ 个, 件, 米, 张','的 chỉ sở hữu','Phủ định với 不 và 没','Tính từ làm vị ngữ với 很','Thời gian, nơi chốn đứng trước động từ','了 chỉ việc đã xong']},
+{n:2,t:'HSK 2',lv:'HSK 2',wk:'Tuần 9–16',goal:'Kể việc đã làm, hẹn gặp, đi khám bệnh, đi du lịch, nói về sở thích.',g:['Trải nghiệm với 过','Đang làm với 正在, 着','Bổ ngữ trình độ với 得','So sánh với 比','要…了 chỉ sắp xảy ra','因为…所以…, 但是','想, 要, 会, 能, 可以','Lặp động từ: 看看, 试试']},
+{n:3,t:'HSK 3',lv:'HSK 3',wk:'Tuần 17–32',goal:'Viết tin nhắn, email ngắn, kể việc đã làm, nêu và bảo vệ ý kiến đơn giản.',g:['Câu chữ 把','Bổ ngữ kết quả: 完, 好, 到, 懂','Bổ ngữ xu hướng: 来, 去, 上来, 下去','Bổ ngữ khả năng: 看得懂, 听不懂','越来越','虽然…但是…','如果…就…','先…再…']},
+{n:4,t:'HSK 4 và luyện đọc',lv:'HSK 4',wk:'Tuần 33–56',goal:'Hiểu đoạn văn 150–300 chữ, đọc to trôi chảy đúng thanh, viết đoạn ngắn, nói vài phút về chủ đề quen thuộc.',g:['Câu bị động với 被','不但…而且…','只要…就…','一边…一边…','越…越…','连…都…','除了…以外','Ngắt nghỉ khi đọc câu dài']},
+{n:5,t:'Chuyên ngành',lv:'HSK 4+ thương mại',wk:'Từ tuần 57',goal:'Trình bày marketing, đàm phán giá, MOQ, thanh toán, trao đổi thông số vải với nhà máy.',g:['Kính ngữ: 贵公司, 麻烦您, 请','能不能…？ và 可不可以…？','只要…就… khi đưa điều kiện','Văn phong email 商务邮件']});
