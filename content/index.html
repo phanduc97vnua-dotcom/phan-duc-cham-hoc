@@ -175,6 +175,7 @@ footer{font-size:14px;color:var(--mute)}
 .nextstep{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:18px 0 4px;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}.nextstep span{font-weight:600}.nextstep a.b{display:inline-flex;align-items:center;font-weight:600;font-size:15px;min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--mag);background:var(--mag);color:#fff;text-decoration:none}.ltb{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:12px 16px;margin-top:10px}.ltb summary{cursor:pointer;display:flex;justify-content:space-between;gap:12px;font-size:17px}.ltb summary span{color:var(--mute);font-size:14px;white-space:nowrap}.ltb ol{margin:8px 0 4px;padding-left:22px}.ltb li{margin:6px 0}.ltb li span{color:var(--mute);font-size:13px}.ltb li.ok a{color:var(--ok)}
 .home{display:inline-block;color:var(--mute);text-decoration:none;font-size:14px;margin-bottom:10px;min-height:32px}
 .home:hover{color:var(--ink)}
+@media(max-width:640px){.stack.lab td:not(:first-child)::before{content:attr(data-h) ": ";color:var(--mute);font-size:14px}.stack.lab td:first-child{font-weight:700}}
 </style>
 </head>
 <body>
@@ -2989,6 +2990,205 @@ th:[['Đọc như khách lần đầu','Đọc trọn bài, kể cả ảnh và 
 ['Hỏi câu chốt','Nếu khách biết hết cách bài được viết, họ có thấy bị lừa không. Có thì quay lại bước 4.']],
 mau:'Bài: ...\nKênh: ...\n\nChỗ vướng 1\nCâu gốc: ...\nChiêu: hứa to / dọa mất / khan hiếm giả / chọc tự ti / review giả / giấu sản phẩm / giả khoa học / hứa làm giàu, tâm linh / so sánh hạ bên khác / bi kịch / định kiến\nVì sao sai: ...\nViết lại: ...\nBằng chứng cần: ... [hỏi]\n\nChỗ vướng 2: ...\n\nCâu hỏi chốt: nếu khách biết hết cách bài này được viết, họ có thấy bị lừa không? Có / Không. Vì: ...'}
 );
+const L_VR=[];
+const VR_BK='Nghiên cứu 23 kênh TikTok và Facebook, 22/12/2026',VR_NT='Số liệu lấy từ trang công khai của các kênh. Nhãn từng video dựa trên caption, lời nói máy nghe và thời lượng. Đây là mối liên hệ, không phải lời hứa view. Ví dụ áp dụng là gợi ý của Claude, chưa được thử.';
+const vl=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`,tk=(k,i,t)=>vl('https://www.tiktok.com/@'+k+'/video/'+i,t);
+L_VR.push(
+{s:'Công thức chung',z:0,csh:'Ví dụ từ các kênh',bk:VR_BK,nt:VR_NT,
+t:'Video viral có gì giống nhau',lead:'Nghiên cứu này quét 7.325 video của 23 kênh Việt Nam và lấy mốc viral là 10.000 view. Có 4.491 video đạt mốc. Bài này nói về điểm chung của chúng, và cách nhìn view cho đúng.',
+pts:[['Công thức chung','Câu đầu có một con số hoặc lời mời rõ. Tiếp theo là một việc diễn ra trước mắt mà chưa ai biết kết quả. Cuối video cho thấy kết quả thật. Sản phẩm nằm trong việc đó, không đứng ra tự giới thiệu.'],
+['Góc kể quan trọng hơn chủ đề','Trứng chiên, bún, bữa sáng đều là chuyện thường. Điều mới là tình huống đặt lên trên: trứng chiên giá 110.000đ, bữa sáng chỉ có 25.000đ.'],
+['10.000 view không khó như nhau ở mọi kênh','10 trong 23 kênh có từ 90% video qua 10.000 view. Kênh khác chỉ khoảng 30%. Vì vậy cần hỏi thêm: video này có vượt mức thường của chính kênh đó không?'],
+['Mức giữa là gì','Xếp view các video từ thấp đến cao rồi lấy video đứng giữa. Con số này cho biết một video bình thường của kênh được bao nhiêu view. Nó không bị một video triệu view kéo lệch như số trung bình.'],
+['View cao chưa chắc là viral tự nhiên','Có video nhiều view nhưng rất ít lượt thích, có thể do được chạy quảng cáo. Nghiên cứu tách các video có lượt thích dưới 0,5% view ra khỏi phần so sánh. Đây là cách lọc theo phỏng đoán, không phải xác nhận.']],
+tbl:['Dạng video','Số kênh cao hơn mức thường','Số kênh thấp hơn','Số kênh xét',[['Số tiền nhỏ làm được gì','3','0','3'],['Nói thẳng','2','0','2'],['Ý tưởng kinh doanh, số liệu','2','0','2'],['Đố vui','3','0','5'],['Thử thách người lạ có thưởng','3','2','6'],['Tiểu phẩm','2','1','5'],['Ưu đãi, thông báo','3','4','9'],['Giới thiệu sản phẩm','3','5','11'],['Học nhanh, mẹo','0','4','6']]],
+cs:[['Ba quả trứng giá 110.000đ',tk('comque.duongbau','7506370739059166471','Video của Cơm Quê Dượng Bầu')+' đạt 18,9 triệu view. Cô chủ cầm ba quả trứng, nói giá, nhận là đắt rồi giải thích vì sao. Món ăn rất quen, cách nói về nó thì lạ.','Tìm góc kể lạ cho một thứ quen.'],
+['Shipper gọi khách ở hồ bơi','Một video khoảng 18 giây của SuperShip chỉ có một người giao hàng áo đỏ cầm loa giữa hồ bơi. Không có lời quảng cáo. Người xem nhớ áo đỏ và viết tiếp câu chuyện trong bình luận.','Video ngắn chỉ cần một tình huống và một cú chốt.']],
+nl:[['Người xem ở lại vì còn điều chưa biết','Khi đã đoán được kết quả, họ không còn lý do để xem tiếp. Một câu hỏi mở, một giới hạn hay một lựa chọn khó giữ được sự tò mò đó.'],
+['So trong cùng một kênh thì công bằng hơn','Kênh lớn đăng gì cũng nhiều view hơn. Nếu gộp chung, ta dễ tưởng công thức của kênh lớn là công thức tốt.'],
+['Đi cùng nhau chưa phải là nguyên nhân','Dạng số tiền nhỏ thường có view cao hơn. Nhưng người dẫn, món ăn, thời điểm đăng cũng góp phần. Vì thế phải thử trên kênh của mình.']],
+sai:[['Thấy một video triệu view rồi làm y hệt','Xem ít nhất 10 video cùng dạng của kênh đó, gồm cả video thấp.'],
+['Chỉ nhìn số view','So với mức giữa của kênh, rồi xem thêm lượt thích, chia sẻ và lưu.'],
+['Tin rằng có công thức chắc chắn viral','Coi công thức là điểm bắt đầu để thử, không phải lời hứa.']],
+th:[['Chọn một kênh cùng ngành','Mở 20 video gần nhất, bỏ video vừa đăng dưới một tuần.'],['Tìm mức giữa','Ghi view, xếp từ thấp đến cao. Với 20 video, lấy trung bình của số thứ 10 và 11.'],['Đánh dấu video vượt','Chọn video có view gấp đôi mức giữa trở lên.'],['Gắn nhãn','Ghi dạng video, câu mở đầu và điều người xem chờ biết.'],['Tìm điểm lặp lại','Một điểm xuất hiện ở từ 3 video vượt trở lên thì đáng thử.']],
+ex:'Kênh có 5 video: 2.000, 3.000, 4.000, 9.000 và 200.000 view (số minh họa). Trung bình là 43.600, nhưng mức giữa chỉ 4.000. Video 9.000 view chưa tới mốc viral, song đã gấp hơn hai lần mức thường, nên vẫn đáng học.',
+mau:'Kênh: ...\nMức giữa 20 video: ... view\n\nVideo vượt 1: ... view, gấp ... lần\nDạng: ...\nCâu mở đầu: ...\nNgười xem chờ biết điều gì: ...\n\nVideo vượt 2: ...\n\nĐiểm lặp lại: ...\nTôi sẽ thử: ...',
+q:[['Vì sao nên dùng mức giữa thay cho trung bình?',['Vì mức giữa luôn cao hơn','Vì một video triệu view không kéo lệch mức giữa','Vì TikTok hiển thị sẵn mức giữa','Vì trung bình không tính được'],1,'Mức giữa cho biết video bình thường của kênh ra sao, dù có vài video rất cao.'],
+['Phần nào có trong công thức chung?',['Giới thiệu thương hiệu thật kỹ ở đầu','Nhạc đang trend','Một việc diễn ra trước mắt, chưa biết kết quả','Ít nhất ba ưu đãi'],2,'Điều chưa biết là lý do để người xem ở lại.'],
+['Một video có 9.000 view, kênh thường được 4.000. Nên hiểu thế nào?',['Thất bại vì chưa tới 10.000','Không có gì để học','Chắc chắn do quảng cáo','Vượt mức thường của kênh, đáng xem lại vì sao'],3,'Mốc 10.000 hữu ích, nhưng so với chính kênh mới thấy rõ video nào làm tốt.']],
+task:'Chọn một kênh bạn thích, làm đủ 5 bước với 20 video và viết ra một điểm lặp lại ở các video vượt mức.'},
+
+{s:'Câu mở đầu',z:0,csh:'Ví dụ từ các kênh',bk:VR_BK,nt:VR_NT,
+t:'Câu mở đầu nào giữ được người xem',lead:'Cùng một sản phẩm, câu mở đầu khác nhau cho kết quả khác nhau. Trong 23 kênh, mở bằng con số thường tốt nhất; mở bằng tên sản phẩm hoặc ưu đãi thường yếu nhất.',
+pts:[['Mở bằng con số hoặc số tiền','Cao hơn mức thường ở 7 trong 10 kênh có đủ mẫu. Con số cho người xem một thứ cụ thể để so: 25.000đ có đủ một bữa sáng không?'],
+['Mở bằng lời mời','Cao hơn ở 3 kênh, thấp hơn ở 2, trong 8 kênh xét. Lời mời tốt khi người xem cũng tự hỏi mình sẽ chọn gì.'],
+['Mở bằng câu hỏi','Cao hơn ở 6 kênh, thấp hơn ở 5, trong 15 kênh. Đặt câu hỏi chưa đủ; quan trọng là người xem có muốn biết câu trả lời không.'],
+['Mở bằng sản phẩm hoặc ưu đãi','Không cao hơn ở kênh nào trong 9 kênh, thấp hơn ở 5. Người xem dễ nhận ra quảng cáo trước khi thấy lý do để quan tâm.'],
+['Hình phải nói cùng lúc với lời','Có người lướt khi đang tắt tiếng. Ba giây đầu cần có người hoặc vật cụ thể, nhìn là đoán được chuyện gì sắp xảy ra.']],
+tbl:['Câu mở đầu yếu','Câu mở đầu rõ hơn','Điều được thêm',[['Giới thiệu nồi mới bên em','Có 50.000đ, nồi này nấu được mấy món?','Con số và giới hạn'],['Chào cả nhà, hôm nay mình đi chợ','Còn 7.000đ, mình mua thêm gì được?','Vào thẳng lúc khó'],['Ưu đãi tháng này','Khách hỏi: sao món này đắt vậy?','Một thắc mắc cần trả lời'],['Hôm nay mình đố vui nhé','Tác giả Truyện Kiều là ai?','Cho chơi ngay']]],
+cs:[['Đố trước, nói luật sau',tk('sanhlaudailyy','7711339323995589908','Video của Sành Lẩu')+' đạt 3,6 triệu view. Video hỏi ngay một câu dễ. Khách trả lời đúng rồi mới nghe luật và phần thưởng.','Cho người xem tham gia trước khi giải thích.'],
+['Lấy đoạn hay nhất lên đầu',tk('kieuhanareal','7644157300906773767','Video bữa sáng 25.000đ của Kiều Hana')+' đạt 6,9 triệu view. Vài giây đầu là cảnh đang ăn ngon, lấy từ phần sau của video. Sau đó mới quay lại số tiền và đi mua.','Có thể mở bằng kết quả, miễn là vẫn còn điều để chờ.']],
+nl:[['Con số làm người xem tự tính','Họ so với giá mình biết, nên đã tham gia vào video mà không cần được mời.'],
+['Câu mở đầu là một lời hứa','Người xem ở lại để nhận câu trả lời. Nếu phần sau không trả lời, họ thấy bị câu view.'],
+['Sản phẩm có thể xuất hiện sớm nếu nó có việc','Chai dầu hay cái nồi là điều kiện của trò chơi thì người xem dễ chấp nhận. Sản phẩm chỉ được cầm lên khoe thì khác.']],
+sai:[['Hook gây sốc nhưng nội dung không liên quan','Viết câu kết trước, rồi viết câu mở đầu đúng với câu kết đó.'],
+['Chào hỏi và giới thiệu kênh ở đầu','Đưa tên kênh lên chữ nhỏ hoặc để sau câu mở đầu.'],
+['Hỏi chung chung: “Bạn có biết?”','Hỏi một điều có thể đoán, chọn hoặc tính được.']],
+th:[['Viết kết quả thật của video','Ví dụ: 25.000đ mua được ba món.'],['Tìm điều người xem chưa biết','Họ muốn biết đủ hay thiếu, chọn gì, đúng hay sai?'],['Viết 5 câu mở đầu','Một câu có số, một câu mời, một câu hỏi, một câu vào giữa chuyện, một câu nói thẳng.'],['Thử tắt tiếng','Chỉ nhìn hình 3 giây đầu, người khác có đoán được chuyện gì không?'],['Soát lời hứa','Gạch câu nào mà phần sau không trả lời được.']],
+ex:'Đề tài: tủ bếp có một góc khó dùng.<br><br>Câu yếu: “Hôm nay em giới thiệu tủ bếp chữ L.”<br>Câu có số: “Góc tủ này rộng [đo thật] nhưng nhiều nhà bỏ trống.”<br>Câu hỏi: “Đồ để trong góc này thì lấy ra kiểu gì?”<br>Vào giữa chuyện: tay với mãi không tới cái nồi, rồi mới nói.<br><br>Cả ba câu sau chỉ dùng được nếu video cho thấy cách xử lý góc tủ thật.',
+mau:'Kết quả thật ở cuối video: ...\nĐiều người xem chưa biết: ...\n\n1. Có số: ...\n2. Lời mời: ...\n3. Câu hỏi: ...\n4. Vào giữa chuyện: ...\n5. Nói thẳng: ...\n\nHình ở giây 0: ...\nCâu được chọn: ...\nPhần nào của video trả lời câu này: ...',
+q:[['Kiểu mở đầu nào yếu nhất trong nghiên cứu?',['Nêu sản phẩm hoặc ưu đãi','Con số','Lời mời','Câu hỏi'],0,'Kiểu này không cao hơn mức thường ở kênh nào trong 9 kênh, và thấp hơn ở 5 kênh.'],
+['Vì sao câu có số tiền dễ giữ người xem?',['Vì thuật toán thích số','Vì số luôn gây sốc','Vì người xem tự so với giá mình biết','Vì không cần hình'],2,'Con số cho họ thứ để tính và đoán.'],
+['Một câu mở đầu tốt cần kiểm gì cuối cùng?',['Có đủ tên thương hiệu','Phần sau có trả đúng điều đã hứa','Có dài trên 10 giây','Có nhạc trend'],1,'Câu mở đầu tạo kỳ vọng, nội dung phải đáp ứng kỳ vọng đó.']],
+task:'Lấy một video bạn sắp làm, viết 5 câu mở đầu theo mẫu và đọc cho một người khác chọn.',hook:1},
+
+{s:'Giữ đến giây cuối',z:0,csh:'Hai video giống nhau, kết quả khác nhau',bk:VR_BK,nt:VR_NT+' Phần mốc thời gian dựa trên việc xem khung hình của 18 video.',
+t:'Sau 3 giây đầu: làm sao để người xem ở lại',lead:'Câu mở đầu chỉ làm người ta dừng lại. Đoạn giữa cần có một điều có thể hỏng, và mỗi cảnh cần thêm một điều mới.',
+pts:[['Có thể thua thì mới hồi hộp','Sắp hết giờ, sắp hết tiền, chỉ được sai một câu, khách chưa chịu. Những giới hạn này làm người xem muốn biết đoạn sau.'],
+['Mỗi cảnh thêm một điều mới','Một món mới, một câu khó hơn, một lý do vừa lộ ra. Nếu bỏ một cảnh mà chuyện không đổi, có thể cắt cảnh đó.'],
+['Không cần cắt thật nhanh','Trong 18 video được xem kỹ, có video 3,1 triệu view không cắt lần nào. Nhịp đến từ thông tin mới, không chỉ từ số lần cắt.'],
+['Không có độ dài vàng','Có kênh tốt nhất ở 16–30 giây, có kênh tốt nhất ở trên 90 giây. Độ dài nên đi theo số việc cần xảy ra.'],
+['Mỗi kiểu tương tác có lý do riêng','Người ta bình luận khi có chỗ để đùa, đoán hoặc tranh luận. Họ gửi khi nghĩ ngay tới một người bạn. Họ lưu khi có thứ muốn làm theo.']],
+tbl:['Mốc','Cần có','Dấu hiệu yếu',[['0–3 giây','Người hoặc vật cụ thể, một điều chưa biết','Chào hỏi, phải nghe lâu mới hiểu'],['3–10 giây','Luật chơi hoặc lý do nên quan tâm','Nhắc lại câu mở đầu'],['10–20 giây','Khó khăn đầu tiên','Mọi thứ thuận lợi'],['20–40 giây','Bằng chứng nhìn thấy','Chỉ có lời khen'],['40–50 giây','Lúc có thể hỏng hoặc điều bất ngờ','Đoạn bán hàng dài'],['Đoạn cuối','Trả đúng lời hứa','Cảm ơn rồi hết']]],
+cs:[['Cùng thử thách trang điểm: 1,4 triệu và 33 nghìn view','Hai video của Menow đăng cách nhau 5 ngày, cùng luật, cùng tiền thưởng. Ở bản cao, cô gái nghi ngờ, cuống, phải bỏ kẻ mắt và suýt hết giờ. Ở bản thấp, mọi bước đều kịp và người chơi ít nói.','Đủ các bước chưa phải là một câu chuyện.'],
+['Cùng nấu ăn cho người lạ: 2,9 triệu và 16 nghìn view','Ở bản cao của Dabaco, người xem theo dõi hai người sẽ thế nào, có cả chi tiết quên cắm cơm. Bản thấp chủ yếu kể có những món gì. Hai bản cách nhau ba tháng nên một phần chênh lệch có thể do ý tưởng đã cũ.','Người xem theo con người lâu hơn theo danh sách món.']],
+nl:[['Kết quả chưa chắc chắn tạo ra sự chờ đợi','Nếu ai cũng biết sẽ thành công, đoạn giữa chỉ còn là thủ tục.'],
+['Lỗi nhỏ thật làm người xem thấy gần','Quên đồ, làm vội, trả lời sai khiến người trong video giống người thật. Nhưng lỗi phải tự xảy ra.'],
+['Cảm xúc khác nhau dẫn tới hành động khác nhau','Trong 18 kênh có đủ số liệu, tỷ lệ thích đi cùng view ở 14 kênh; chia sẻ và lưu ở 13 kênh. Tỷ lệ bình luận thì không rõ.']],
+sai:[['Cắt hết đoạn khó, chỉ giữ đoạn thành công','Giữ lại khoảnh khắc phân vân, sai hoặc suýt trễ.'],
+['Kéo dài để đạt một số giây nào đó','Dừng khi câu hỏi đã được trả lời.'],
+['Cố ý làm sai để có bình luận','Dùng chỗ khó có thật, vì sai cố ý làm mất lòng tin.']],
+th:[['Kẻ các mốc thời gian','Dùng bảng ở phần Căn bản. Video 15–20 giây chỉ cần tình huống, tăng dần, cú chốt.'],['Ghi điều mới của từng cảnh','Mỗi cảnh một dòng. Cảnh không có gì mới thì bỏ.'],['Đánh dấu chỗ có thể hỏng','Nếu không có, tìm một giới hạn thật: thời gian, tiền, số lần thử.'],['Nghe mà không nhìn','Nếu ý tưởng nằm ở lời, chỉ nghe vẫn phải thấy muốn nghe tiếp.'],['Soát câu cuối','Câu cuối có trả lời câu mở đầu không?']],
+ex:'Video lắp một tủ trong hẻm hẹp (minh họa):<br>0–3 giây: tấm tủ dài đứng trước cửa hẹp. “Tấm này có vào được không?”<br>3–10 giây: đo cửa, thiếu [số đo thật].<br>10–25 giây: thử cách một, bị vướng.<br>25–40 giây: tháo phần nào, xoay hướng nào.<br>40–50 giây: vào được, hoặc phải đổi cách. Nói đúng điều đã xảy ra.',
+mau:'Câu hỏi mở đầu: ...\n\n0–3 giây: hình ... / lời ...\n3–10 giây: luật hoặc lý do ...\n10–20 giây: khó khăn đầu tiên ...\n20–40 giây: bằng chứng ...\n40–50 giây: chỗ có thể hỏng ...\nCuối: trả lời ...\n\nCảnh nào không thêm điều mới: ...\nNgười xem sẽ gửi cho ai: ...',
+q:[['Điểm khác lớn giữa hai video trang điểm là gì?',['Bản cao thưởng nhiều tiền hơn','Bản cao dùng nhạc trend','Bản cao ngắn hơn hẳn','Bản cao có nhân vật cuống và suýt thua'],3,'Hai bản cùng luật và cùng tiền thưởng. Bản cao có lúc kết quả thật sự chưa chắc.'],
+['Video nên dài bao nhiêu?',['Đủ để những việc cần thiết xảy ra','Luôn dưới 15 giây','Luôn trên 60 giây','Đúng 30 giây'],0,'Nghiên cứu không thấy độ dài nào tốt nhất cho mọi kênh.'],
+['Một cảnh nên bỏ khi nào?',['Khi quay bằng điện thoại','Khi không có chữ','Khi bỏ đi mà câu chuyện không đổi','Khi dài hơn 2 giây'],2,'Cảnh đó chưa thêm điều gì mới.']],
+task:'Lấy một video cũ của bạn, ghi điều mới của từng cảnh, đánh dấu cảnh nên bỏ và chỗ có thể hỏng.'}
+);
+L_VR.push(
+{s:'Số tiền và giá',z:1,csh:'Ví dụ từ các kênh',bk:VR_BK,nt:VR_NT,
+t:'Công thức 1 và 2: số tiền nhỏ, giá gây tranh luận',lead:'Tiền là thứ ai cũng hiểu và ai cũng có ý kiến. Hai công thức này dùng tiền theo hai cách: xem một số tiền nhỏ làm được gì, hoặc giải thích một mức giá khó tin.',
+pts:[['Công thức 1: số tiền nhỏ làm được gì','Đưa số tiền → lộ dần từng món mua được → làm trước mắt → bày thành phẩm và tổng tiền.'],
+['Vì sao đây là dạng mạnh nhất','Dạng này cao hơn mức thường ở cả 3 kênh có đủ mẫu. Ở kênh Bear, mức giữa của nó gấp khoảng 33 lần mức giữa toàn kênh; ở Kiều Hana gấp 2 lần.'],
+['Công thức 2: nói giá rồi chứng minh','Nói thẳng mức giá → người xem thấy đắt hoặc rẻ lạ → cho thấy nguyên liệu và công sức → để họ tự kết luận.'],
+['Số liệu của công thức 2','Ở Cơm Quê, 42 video ghi giá trong caption có mức giữa 1,75 triệu view. Các video không ghi giá có mức giữa khoảng 404 nghìn. Đây mới là kết quả ở một kênh.'],
+['Tranh luận có mặt trái','Nhiều người có thể nhớ rằng bạn đắt, hoặc nhắc tới nơi rẻ hơn. Chỉ dùng công thức 2 khi bạn giải thích được giá bằng thứ nhìn thấy.']],
+tbl:['','Số tiền nhỏ','Giá gây tranh luận',[['Câu người xem tự hỏi','Có đủ không?','Có đáng không?'],['Đoạn giữa','Tiền vơi dần, món tăng dần','Từng lý do, từng bằng chứng'],['Kết','Thành phẩm và tổng tiền','Một nhận xét thật, không ép đồng ý'],['Lỗi dễ gặp','Cộng tiền không khớp','Tự bênh, chê nơi khác']]],
+cs:[['Người lạ chọn món với 10.000đ',tk('bear.vietnam.official','7652595963382500626','Video của Bear')+' đạt 6,4 triệu view. Người quay đưa 10.000đ, hỏi nên làm món nước gì, rồi làm và mang bán ở văn phòng. Máy của hãng nằm sẵn trong cảnh nấu.','Số tiền tạo câu chuyện, sản phẩm giúp câu chuyện chạy.'],
+['Đĩa bún 5.000đ',tk('nemnuongdran1968','7684107867342802197','Một video của Nem Nướng D’ran')+' đạt 1,2 triệu view. Khách thắc mắc giá bún. Quán trả lời bằng chính gói bún và giá nhập.','Trả lời câu hỏi về giá bằng vật cầm trên tay.']],
+nl:[['Giới hạn làm chuyện thường thành thử thách','Mua đồ ăn sáng thì không có gì để chờ. Mua với đúng 25.000đ thì có thể thiếu, có thể dư.'],
+['Người xem có sẵn thước đo','Ai cũng biết giá một ổ bánh mì ở chỗ mình, nên hiểu ngay và muốn góp ý.'],
+['Nhận điều khó nói làm lời giải thích dễ nghe hơn','Thừa nhận “món này đắt hơn” trước khi nêu lý do cho thấy bạn không né câu hỏi.']],
+sai:[['Số tiền chỉ nằm ở tiêu đề','Cho thấy tiền còn lại sau mỗi bước.'],
+['Bỏ qua chi phí có sẵn như điện, gia vị, dụng cụ','Nói rõ khoản nào không tính.'],
+['Giải thích giá bằng “chất lượng cao cấp”','Đưa vật liệu, công đoạn hoặc thời gian làm thật.']],
+th:[['Chọn số tiền có thật','Phải mua và làm được trong ngày quay.'],['Lập bảng cộng','Ghi từng khoản và khoản không tính. Cộng lại hai lần.'],['Đặt chỗ khó','Khoảng giữa video, tiền sắp hết hoặc thiếu một món.'],['Quay bằng chứng','Quay tiền, món, hóa đơn hoặc vật liệu.'],['Kết bằng tổng','Nói đủ hay thiếu, kể cả khi không như dự tính.']],
+ex:'<b>Nội thất, công thức 2:</b> “Cánh tủ này có người hỏi sao đắt.” → “Đúng là đắt hơn loại [loại khác]. Tiền nằm ở ba chỗ.” → quay cận [vật liệu], [phụ kiện], [công đoạn], mỗi chỗ một số thật → “Còn chỗ này thì không cần loại đắt.”<br><br>Câu cuối giúp video không giống tự khen.',
+mau:'CÔNG THỨC 1\nSố tiền: ...\nMục tiêu: ...\nMón 1: ... còn lại ...\nMón 2: ... còn lại ...\nChỗ khó: ...\nKhông tính: ...\nTổng: ...\n\nCÔNG THỨC 2\nMức giá thật: ...\nLời thắc mắc thật: ...\nLý do 1 và bằng chứng: ...\nLý do 2 và bằng chứng: ...\nChỗ không cần loại đắt: ...',
+q:[['Công thức 1 nên cho thấy gì ở đoạn giữa?',['Lịch sử thương hiệu','Tiền giảm dần và món tăng dần','Danh sách ưu đãi','Lời khen của nhân viên'],1,'Người xem theo dõi xem số tiền có đủ không.'],
+['Khi nào nên dùng giá gây tranh luận?',['Khi muốn chê đối thủ','Khi chưa biết giá thật','Bất cứ khi nào view thấp','Khi giải thích được giá bằng thứ nhìn thấy'],3,'Không có bằng chứng, tranh luận dễ thành lời chê.'],
+['Kết quả về giá của Cơm Quê cho phép nói gì?',['Ở kênh này, video ghi giá thường nhiều view hơn','Kênh nào ghi giá cũng viral','Giá càng cao càng tốt','Không cần nội dung khác'],0,'Đó là số liệu của một kênh, cần thử lại ở kênh khác.']],
+task:'Chọn một trong hai công thức, điền mẫu bằng số thật. Khoản nào chưa biết thì ghi [hỏi].'},
+
+{s:'Người lạ và đố vui',z:1,csh:'Ví dụ từ các kênh',bk:VR_BK,nt:VR_NT,
+t:'Công thức 3 và 4: mời người lạ chọn, đố để cùng chơi',lead:'Cả hai công thức đều có một người phải quyết định trước máy quay. Người xem tự hỏi: nếu là mình, mình chọn gì, trả lời sao?',
+pts:[['Công thức 3: mời người lạ chọn','Đưa hai lựa chọn khác xa nhau → người đó phân vân → lộ điều kiện → cùng làm thử → phản ứng và phần thưởng.'],
+['Công thức 4: đố vui','Vào thẳng câu đố đầu → câu khó dần, có giới hạn → còn một bước nữa là thắng → đáp án và phần thưởng.'],
+['Phần thưởng lớn chưa đủ','Thử thách có thưởng cao hơn mức thường ở 3 kênh và thấp hơn ở 2, trong 6 kênh xét. Người chơi và tình huống quan trọng không kém số tiền.'],
+['Chọn câu hỏi ai cũng từng học','Văn, sử, tên tỉnh, tên bài hát. Câu quá chuyên làm người xem đứng ngoài.'],
+['Sản phẩm làm phần thưởng hoặc đạo cụ','Người xem mong người chơi thắng, nên cũng nhìn món quà với thiện cảm hơn.']],
+tbl:['Phần','Mời người lạ','Đố vui',[['Giây đầu','Cho thấy hai lựa chọn','Hỏi luôn câu một'],['Giữ người xem','Có nhận lời không, sẽ ra sao','Đúng hay sai, còn mấy câu'],['Cao trào','Điều kiện khó lộ ra','Hết quyền sai hoặc sắp hết giờ'],['Kết','Phản ứng của người chơi','Đáp án và phần thưởng']]],
+cs:[['Phối đồ cho người lạ','The Orbit có 23 video dạng này trong nhóm so sánh, tất cả đều qua 10.000 view, trong khi cả kênh khoảng 30%. '+tk('theorbit.sw','7557737603567521031','Phần 72')+' đạt 17,7 triệu view.','Một dạng mới có thể vượt xa mức cũ của kênh.'],
+['Đoán nhân vật lịch sử',tk('alo.buudienday','7672015922349051143','Video của Alo Bưu Điện Đây')+' đạt 5,1 triệu view. Video vào thẳng câu đố, có đếm giờ. Người xem kịp đoán trước người chơi.','Để người xem có một nhịp ngắn để tự trả lời.']],
+nl:[['Lựa chọn khó cho thấy tính cách','Lúc phân vân, người ta nói thật và biểu cảm nhiều hơn lúc trả lời câu có sẵn.'],
+['Người xem đang thi cùng','Họ biết đáp án trước người chơi thì tự hào, không biết thì muốn chờ. Cả hai đều có lý do ở lại.'],
+['Dạng lặp lại sẽ cũ','16 trong 23 chuỗi đánh số có nửa sau thấp hơn nửa đầu. Một phần có thể do video mới chưa đủ thời gian tích view.']],
+sai:[['Giải thích luật dài trước khi chơi','Hỏi câu dễ trước, nói luật sau.'],
+['Người quen đóng vai người lạ','Mời người thật, hoặc nói rõ đây là người trong đội.'],
+['Quay rồi mới xin phép','Xin phép trước khi đăng, và tôn trọng người từ chối.']],
+th:[['Viết lời mời một câu','Người đi đường hiểu ngay trong một lần nghe.'],['Đặt giới hạn','Số câu, số phút hoặc số lần được sai.'],['Xếp câu từ dễ đến khó','Câu đầu gần như ai cũng biết. Kiểm đáp án bằng hai nguồn.'],['Mời nhiều người','Chọn đăng người có phản ứng rõ, đã đồng ý lên hình.'],['Đổi một thứ mỗi tập','Đổi địa điểm, kiểu người chơi hoặc loại câu hỏi, giữ nguyên khung.']],
+ex:'<b>Đoán vật liệu (gợi ý):</b> đưa một mẫu vải vào tay người làm thời trang. “Anh chị đoán vải này làm từ gì?” → họ sờ, soi và đoán, giữ cả câu đoán sai → đưa sợi rồi lá dứa ra → quay phản ứng thật và một câu hỏi của họ.<br><br>Người tham gia phải biết mình đang được quay. Không dựng phản ứng.',
+mau:'Lời mời hoặc câu đố đầu tiên: ...\nGiới hạn: ... câu / ... phút / được sai ... lần\nPhần thưởng: ...\n\nCâu 1, dễ: ... Đáp án: ... Nguồn: ...\nCâu 2: ...\nCâu 3, khó: ...\n\nChỗ căng nhất: ...\nTập sau đổi gì: ...\nĐã xin phép người lên hình: có / chưa',
+q:[['Mở video đố vui thế nào là hợp lý?',['Đọc hết luật','Giới thiệu nhà tài trợ','Hỏi ngay một câu dễ','Khoe phần thưởng 20 giây'],2,'Người xem được chơi ngay, luật có thể nói sau.'],
+['Nghiên cứu nói gì về thử thách có thưởng?',['Kết quả tùy kênh, có kênh cao và có kênh thấp','Luôn viral','Luôn thất bại','Thưởng càng lớn view càng cao'],0,'Trong 6 kênh xét, 3 kênh cao hơn và 2 kênh thấp hơn.'],
+['Chuỗi đang giảm view thì nên làm gì?',['Lặp lại y hệt','Tăng gấp đôi số tiền ngay','Xóa hết tập cũ','Giữ khung, đổi địa điểm, người chơi hoặc câu hỏi'],3,'Đổi một phần giúp chuỗi mới hơn mà vẫn biết điều gì tạo khác biệt.']],
+task:'Viết một trò chơi có 5 câu hoặc một lời mời có 2 lựa chọn. Chơi thử với một người quen trước khi quay.'},
+
+{s:'Va chạm và đúng cảnh',z:1,csh:'Ví dụ từ các kênh',bk:VR_BK,nt:VR_NT,
+t:'Công thức 5 và 8: va chạm nhỏ, đúng cảnh của mình',lead:'Một câu khó xử ở quầy hoặc một cảnh ai đi làm cũng gặp có thể thành video hay. Điểm khó là làm có duyên và không lừa người xem.',
+pts:[['Công thức 5: một va chạm nhỏ','Câu khó chịu ngay giây đầu → người trong quán phản ứng → lộ lý do → gỡ bằng một câu có duyên hoặc một việc tử tế.'],
+['Va chạm nên dính tới sản phẩm','Món cá thiếu một phần, món ăn dùng sai cách, giá bị thắc mắc. Khi gỡ chuyện, người xem cũng hiểu cách quán làm việc.'],
+['Công thức 8: đúng cảnh của mình','Gọi tên một kiểu người hoặc nghề → một tình huống họ gặp mỗi ngày → cú lật ngắn → hết.'],
+['Cười là lý do tốt để xem','Cảm xúc buồn cười cao hơn mức thường ở 5 trong 7 kênh có đủ mẫu. Còn nội dung chỉ “có ích” không cao hơn ở kênh nào trong 16 kênh.'],
+['Tiểu phẩm phải cho người xem biết là tiểu phẩm','Diễn lại chuyện thật thì ghi rõ. Giả làm khách thật có thể làm mất lòng tin khi bị phát hiện.']],
+tbl:['','Va chạm nhỏ','Đúng cảnh của mình',[['Bắt đầu','Một câu khó xử','Một tình huống quen'],['Giữa','Hiểu lầm lộ dần','Đẩy tình huống lên một nấc'],['Kết','Gỡ được chuyện','Cú lật rồi dừng'],['Độ dài gợi ý','Khoảng 60–90 giây','Khoảng 15–50 giây']]],
+cs:[['Con cá không có bộ lòng',tk('manhhaisan81','7528656740175318280','Video của Mạnh Hải Sản')+' đạt 8,9 triệu view. Khách hỏi bộ lòng cá đâu. Câu hỏi đi từ nhân viên tới bếp, nguyên nhân lộ dần, rồi quán đưa hai cách giải quyết.','Mỗi người xuất hiện làm lộ thêm một phần sự thật.'],
+['Chuyện của người giao hàng',tk('supership.vn','7166804640489557275','Một video của SuperShip')+' đạt 8,2 triệu view. Kênh này có 13 video trên 1 triệu, dài từ 17 đến 50 giây. Phần lớn kể bằng tình huống, gần như không có lời dẫn.','Hiểu một nghề đủ kỹ thì không thiếu chuyện để kể.']],
+nl:[['Mâu thuẫn nhỏ dễ tin','Ai cũng từng gặp món bị nhầm hay câu hỏi khó trả lời. Chuyện quá lớn lại giống phim.'],
+['Người xem muốn thấy cách cư xử','Họ đứng về một phía rồi chờ xem phía kia xử lý ra sao. Lối ra tử tế làm họ dễ chịu.'],
+['Nhận ra mình là lý do để gửi','“Giống hệt mày” là câu rất hay đi kèm một video được chia sẻ.']],
+sai:[['Biến khách thành người xấu','Cho cả hai bên có lý do.'],
+['Kết bằng lời khen sản phẩm quá thuận','Để khách nói một câu bình thường, hoặc vẫn còn phân vân.'],
+['Diễn mà nói là quay thật','Ghi “diễn lại” hoặc “tiểu phẩm”.']],
+th:[['Gom chuyện thật','Hỏi nhân viên, thợ, người bán: câu nào khách hay hỏi khó nhất?'],['Chọn câu đầu','Lấy câu gây khó xử nhất, bỏ phần chào.'],['Viết lý do của hai bên','Mỗi bên một câu. Nếu một bên vô lý hoàn toàn, chọn chuyện khác.'],['Tìm cách gỡ','Một việc làm được ngay thường tốt hơn một lời giải thích dài.'],['Bỏ tên và chi tiết riêng','Đổi hoặc xin phép trước khi kể chuyện của khách.']],
+ex:'<b>Nội thất (diễn lại, minh họa):</b><br>Khách: “Bản vẽ có ổ điện, sao giờ nằm sau tủ?”<br>Thợ nhìn tủ, nhìn tường, đo lại.<br>Người thiết kế mở bản vẽ: ổ điện đã được dời nhưng chưa cập nhật.<br>Cách gỡ: khoét lỗ, làm nắp che, rồi dán bản vẽ mới lên tường.<br><br>Chỉ dùng nếu đây là chuyện đội thợ từng gặp thật.',
+mau:'Chuyện thật do ai kể: ...\nCâu khó xử mở đầu: ...\nLý do của khách: ...\nLý do của mình: ...\nSự thật lộ ra: ...\nCách gỡ: ...\nCâu cuối: ...\n\nGhi trên video: tiểu phẩm / diễn lại / quay thật\nĐã bỏ thông tin riêng: có / chưa',
+q:[['Va chạm nào hợp với video bán hàng?',['Khách bị chê bai cho vui','Cãi nhau không liên quan sản phẩm','Chuyện bịa nói là thật','Một thắc mắc thật về sản phẩm, có cách gỡ'],3,'Va chạm dính tới sản phẩm giúp người xem hiểu cách bạn làm việc.'],
+['Khi diễn lại chuyện thật, cần làm gì?',['Giấu để tự nhiên hơn','Ghi rõ là diễn lại hoặc tiểu phẩm','Nhờ bình luận giả','Dùng tên thật của khách'],1,'Nói rõ giúp giữ lòng tin.'],
+['Công thức “đúng cảnh của mình” nên kết thế nào?',['Dừng ngay sau cú lật','Thêm 30 giây quảng cáo','Giải thích vì sao buồn cười','Đọc lại toàn bộ câu chuyện'],0,'Cú lật đã xong thì đoạn sau chỉ làm loãng.']],
+task:'Hỏi một người trực tiếp gặp khách: “Câu nào khó trả lời nhất?” Viết câu đó thành kịch bản 6 dòng.'},
+
+{s:'Ý tưởng và danh sách',z:1,csh:'Ví dụ từ các kênh',bk:VR_BK,nt:VR_NT,
+t:'Công thức 6 và 7: một ý tưởng lạ, một danh sách đáng lưu',lead:'Hai công thức này hợp với kênh chia sẻ kiến thức. Một cái kéo nhiều người xem mới, một cái được lưu nhiều.',
+pts:[['Công thức 6: một ý tưởng, một hình lạ','Đưa hình hoặc con số lạ → nói nó giải quyết việc gì → vì sao hiệu quả → hỏi có áp dụng ở đây được không.'],
+['Ý tưởng rộng kéo người xem hơn mẹo hẹp','Ở kênh Bùi Tố Loan, 78% video ý tưởng kinh doanh qua 10.000 view. Video mẹo nhập hàng chỉ 17%. Mẹo hẹp có ít người cần hơn, nhưng có thể gần khách mua hơn.'],
+['Công thức 7: danh sách đáng lưu','Nói rõ học được gì → từng mục ngắn, chữ to → đủ dùng ngay → nhắc lưu.'],
+['Được lưu nhiều không có nghĩa là nhiều view','Dạng học nhanh có tỷ lệ lưu ở mức giữa 0,53%, khoảng 5 lần các dạng khác. Nhưng view lại thấp hơn mức thường ở 4 trong 6 kênh.'],
+['Chọn theo mục tiêu','Cần người mới thì ưu tiên công thức 6. Cần người quan tâm quay lại thì dùng công thức 7. Một kênh có thể có cả hai.']],
+tbl:['','Ý tưởng lạ','Danh sách đáng lưu',[['Mục tiêu','Nhiều người mới biết tới','Người quan tâm lưu lại'],['Số ý','Một','3–10 mục cùng loại'],['Hình','Một vật hoặc cảnh khác thường','Chữ to, bố cục giống nhau'],['Đo bằng','View và chia sẻ','Lượt lưu và tin nhắn'],['Câu cuối','Ở đây làm được không?','Lưu lại khi cần']]],
+cs:[['Tiệm nail làm khách phải dừng lại',vl('https://www.facebook.com/reel/1072743305227103','Reel của Bùi Tố Loan')+' đạt 2,9 triệu view. Reel dài 28 giây, mở bằng một vật rất to trước tiệm nail, nhìn là tò mò.','Tìm một hình khiến người ta hỏi: cái gì vậy?'],
+['Mười mức xin lỗi tiếng Nhật','Video của Riki đạt 3,1 triệu view. Mỗi câu trang trọng hơn thì người cúi thấp hơn, hình cũ được giữ lại như cái quạt. Không có lời đọc, không cắt cảnh.','Kiến thức quen vẫn mới nếu có cách trình bày mới.'],
+['Đếm số từ 1 đến 100',tk('hanki.hsk','7490930257382411527','Video của Hanki')+' đạt 1,3 triệu view. Nội dung nằm gọn trong một video, xem xong dùng được ngay.','Danh sách trọn vẹn thì đáng lưu.']],
+nl:[['Người ta lưu thứ sẽ cần lại','Một danh sách khó nhớ trong một lần xem là lý do thật để lưu.'],
+['Một ý dễ kể lại hơn ba ý','Người xem có thể gửi cho bạn bè kèm một câu ngắn.'],
+['Câu hỏi áp dụng kéo người xem vào','“Ở mình làm được không?” cho họ chỗ để góp kinh nghiệm.']],
+sai:[['Nhồi nhiều ý tưởng vào một video','Tách mỗi ý thành một video.'],
+['Danh sách dừng ở nửa chừng để ép xem phần 2','Cho đủ dùng trong video này, phần 2 nói chuyện khác.'],
+['Dùng con số không rõ nguồn','Ghi nguồn hoặc bỏ con số.']],
+th:[['Chọn mục tiêu','Nhiều người mới hay nhiều lượt lưu? Chỉ chọn một.'],['Tìm hình mở đầu','Chụp thử một khung, hỏi người khác thấy gì lạ.'],['Viết một câu giải thích','Nói vì sao nó hiệu quả bằng lời thường.'],['Rút danh sách','Bỏ mục trùng, mỗi mục dưới 10 chữ.'],['Soát trên điện thoại','Đọc chữ ở cỡ thật, không phóng to.']],
+ex:'<b>Công thức 6:</b> “Tủ này nhìn đẹp, nhưng thiếu một thứ là mau hỏng.” → mở ra xem bên trong → chỉ đúng chỗ thiếu [chi tiết đã hỏi thợ] → hỏi: tủ nhà bạn có không?<br><br><b>Công thức 7:</b> “5 chỗ cần đo trước khi đặt tủ bếp.” → mỗi chỗ một hình, một dòng chữ → bảng đủ 5 chỗ ở cuối để lưu.',
+mau:'MỤC TIÊU: người mới / lượt lưu\n\nÝ TƯỞNG LẠ\nHình đầu: ...\nNó giải quyết: ...\nVì sao hiệu quả: ...\nNguồn: ...\nCâu hỏi cuối: ...\n\nDANH SÁCH\nTên: ... điều cần biết trước khi ...\n1. ...\n2. ...\n3. ...\nBảng cuối để lưu: có / chưa',
+q:[['Dạng học nhanh có đặc điểm gì?',['Lưu nhiều, nhưng view thường không cao hơn','View luôn cao nhất','Không ai lưu','Chỉ hợp video dài'],0,'Tỷ lệ lưu cao nhất, còn view thấp hơn mức thường ở 4 trong 6 kênh.'],
+['Muốn nhiều người mới biết đến kênh, nên thử gì trước?',['Danh sách rất chuyên sâu','Thông báo ưu đãi','Một ý tưởng có hình lạ','Ba ý tưởng trong 20 giây'],2,'Ý tưởng rộng và hình lạ dễ tới người chưa biết kênh.'],
+['Danh sách đáng lưu cần gì?',['Dừng nửa chừng','Đủ dùng ngay trong video','Chữ thật nhỏ','Nhiều lời khen'],1,'Người xem lưu vì tin rằng sẽ dùng lại được.']],
+task:'Với cùng một đề tài, viết hai bản: một bản ý tưởng lạ và một bản danh sách. Ghi rõ mỗi bản đo bằng số nào.'}
+);
+L_VR.push(
+{s:'Đưa sản phẩm và thử',z:2,csh:'Ví dụ từ các kênh',bk:VR_BK,nt:VR_NT,
+t:'Đưa sản phẩm vào video và thử cho biết',lead:'Bài cuối trả lời hai câu: đặt sản phẩm ở đâu để không giống quảng cáo, và thử công thức thế nào để biết điều gì thật sự hợp với kênh.',
+pts:[['Sản phẩm nên có việc để làm','Ở kênh Bear, khi máy là đạo cụ, khoảng 78% video qua 10.000 view. Khi máy là nội dung chính, chỉ khoảng 10%. Đây là số của một kênh, nhưng chênh lệch rất lớn.'],
+['Ba vai cho sản phẩm','Dụng cụ để làm việc, phần thưởng để người chơi mong, hoặc lời giải cho một vấn đề. Cả ba đều có lý do để xuất hiện.'],
+['Có lúc sản phẩm vẫn làm nhân vật chính được','Khi chính nó gây thắc mắc: giá lạ, cách dùng lạ, bên trong khác bên ngoài.'],
+['Thử ba video, đừng kết luận từ một','Một video cao hay thấp có thể do may rủi. Ba video cùng công thức, mỗi video một tình huống, cho câu trả lời chắc hơn một chút.'],
+['Chuỗi cần được làm mới','Hiệu quả thường giảm dần khi lặp lại. Nhưng đừng bỏ quá sớm: có chuỗi ở kênh Bưu Điện tăng từ 61 nghìn lên 1,3 triệu view.']],
+tbl:['Mục tiêu','Công thức nên thử trước','Số cần xem',[['Nhiều người biết tới','Số tiền nhỏ, ý tưởng lạ, đố vui','View so với mức giữa'],['Người xem tin mình','Giá có giải thích, va chạm được gỡ','Bình luận, xem hết'],['Người quan tâm quay lại','Danh sách đáng lưu','Lượt lưu'],['Có khách hỏi','Trả lời thắc mắc thật','Tin nhắn, số hỏi giá']]],
+cs:[['Cái nồi có mặt từ giây đầu',tk('uachee','7605592886033337620','Một video của CheeUa')+' đạt 3,5 triệu view. Người quay cầm nồi đi mời người lạ nấu một bữa cơm. Nồi được dùng thật trong bếp, không ai đọc thông số.','Sản phẩm được dùng thì không cần được khen.'],
+['Món quà ai cũng muốn chú thắng',tk('namvietceramics','7595847358756441352','Video đố sử của gốm Nam Việt')+' đạt 13,9 triệu view. Linh vật gốm là phần thưởng. Hãng chỉ kể về nó sau khi người chơi đã thắng.','Để người xem mong món đồ trước, rồi mới giới thiệu.']],
+nl:[['Người xem nhớ việc đã xảy ra','Thông số dễ quên. Một bữa cơm nấu bằng chiếc nồi đó dễ nhớ hơn.'],
+['Đổi một thứ mới biết vì sao','Nếu đổi cả câu mở đầu, người quay lẫn độ dài, bạn không biết điều nào tạo khác biệt.'],
+['Số của kênh mình đáng tin hơn số của kênh khác','Bạn xem được tỷ lệ giữ chân, xem hết và tin nhắn. Nghiên cứu từ bên ngoài không có những số này.']],
+sai:[['Gắn sản phẩm vào cuối video không liên quan','Thử bỏ sản phẩm ra: nếu chuyện không thiếu gì, hãy tìm vai khác cho nó.'],
+['So video mới hôm qua với video tháng trước','So sau cùng số ngày, ví dụ sau 7 ngày.'],
+['Thấy một video cao là đổi cả kênh','Làm đủ ba video rồi mới quyết.']],
+th:[['Tìm mức giữa của kênh','Lấy 10 video gần nhất đã đăng ít nhất 7 ngày.'],['Chọn một công thức','Hợp với chuyện thật bạn đang có, không chọn chỉ vì kênh khác nhiều view.'],['Làm ba video','Giữ khung, đổi tình huống. Đăng gần ngày nhau.'],['Xem sau 7 ngày','Ghi view, giữ chân ở giây 3, xem hết, lưu, tin nhắn.'],['Quyết định','Từ hai video gấp đôi mức giữa: làm tiếp. Cả ba thấp hơn: đổi công thức. Còn lại: đổi câu mở đầu rồi thử thêm.']],
+ex:'Mức giữa của kênh là 3.000 view (số minh họa). Ba video “nói giá rồi chứng minh” đạt 7.500, 2.800 và 6.400 sau 7 ngày. Hai video đã hơn gấp đôi mức giữa, nên làm tiếp.<br><br>Trước khi quay, đọc lại câu hỏi này: nếu bỏ sản phẩm ra, câu chuyện có thiếu gì không? Nếu không thiếu gì, sản phẩm đang bị gắn thêm.',
+mau:'Công thức thử: ...\nVai của sản phẩm: dụng cụ / phần thưởng / lời giải\nMức giữa 10 video: ...\n\nVideo 1: tình huống ... / view 7 ngày ... / giữ chân giây 3 ... / lưu ... / tin nhắn ...\nVideo 2: ...\nVideo 3: ...\n\nMấy video gấp đôi mức giữa: ...\nQuyết định: làm tiếp / đổi câu mở đầu / đổi công thức\n\nSoát trước khi đăng\n[ ] Số tiền, giá, đáp án đúng\n[ ] Người lên hình đã đồng ý\n[ ] Tiểu phẩm có ghi rõ\n[ ] Cuối video trả đúng lời hứa',
+q:[['Dấu hiệu sản phẩm bị gắn thêm là gì?',['Sản phẩm xuất hiện sớm','Bỏ sản phẩm ra, câu chuyện không thiếu gì','Sản phẩm là phần thưởng','Sản phẩm được dùng để nấu'],1,'Sản phẩm có việc thì bỏ ra câu chuyện sẽ hụt.'],
+['Vì sao nên thử ba video?',['Vì nền tảng bắt buộc','Vì video thứ ba luôn cao','Vì một video có thể cao thấp do may rủi','Vì để đăng nhiều hơn'],2,'Ba video vẫn ít, nhưng đáng tin hơn một video.'],
+['So sánh hai video thế nào cho công bằng?',['So ngay sau khi đăng','Chỉ so lượt thích','So video mới với video cũ nhất','Xem sau cùng số ngày kể từ lúc đăng'],3,'Video cũ có nhiều thời gian tích view hơn.']],
+task:'Lập kế hoạch thử ba video cho kênh của bạn theo mẫu. Ghi ngày sẽ xem số liệu.'}
+);
 // Lộ trình học từng bước: xếp lại toàn bộ bài theo thứ tự nên học. Số bài = vị trí trong khóa (bắt đầu từ 1).
 const LT=[
 {n:'Hiểu marketing và chọn đúng sân',m:'Biết marketing của doanh nghiệp nhỏ khác gì doanh nghiệp lớn, nắm bản đồ 3C, ba tầng mục tiêu, rà chiến lược thương hiệu trước khi làm.',ra:'Một câu định vị Annaloop: dành cho ai, khác gì, vì sao tin.',
@@ -3009,8 +3209,8 @@ const LT=[
  L:[['storytelling',13],['storytelling',14],['hoc-tu-sach',3],['hoc-tu-sach',4],['storytelling',19],['storytelling',24],['storytelling',25],['storytelling',15],['storytelling',26],['storytelling',27],['storytelling',16],['storytelling',17],['chien-luoc',8]]},
 {n:'Lập chiến lược và kế hoạch content',m:'Biến mục tiêu thành kế hoạch: KPI, Big Idea, chọn chủ đề, ma trận phễu, kênh, lịch nội dung, chiến dịch, giao việc và báo cáo.',ra:'Content plan một quý cho Annaloop: ma trận phễu, lịch 8 tuần và bảng KPI.',
  L:[['ke-hoach',1],['ke-hoach',2],['ke-hoach',3],['ke-hoach',4],['ke-hoach',5],['ke-hoach',6],['ke-hoach',7],['ke-hoach',8],['ke-hoach',9],['ke-hoach',10]]},
-{n:'Đưa nội dung lên kênh',m:'Hiểu từng nền tảng, làm video ngắn có hook và kịch bản phân cảnh, bắt trend đúng cách, viết cùng AI và kiểm tra trước khi đăng.',ra:'Một kịch bản phân cảnh video ngắn và checklist trước khi đăng.',
- L:[['kenh-video',1],['kenh-video',2],['content-goc',10],['tam-ly-trend',6],['kenh-video',3],['kenh-video',4],['kenh-video',5],['viet-content',6],['kenh-video',6],['viet-content',7],['cong-thuc',7],['storytelling',30]]},
+{n:'Đưa nội dung lên kênh',m:'Hiểu từng nền tảng, làm video ngắn có hook và kịch bản phân cảnh, dùng 8 công thức từ nghiên cứu 23 kênh, bắt trend đúng cách, viết cùng AI và kiểm tra trước khi đăng.',ra:'Một kịch bản phân cảnh video ngắn và checklist trước khi đăng.',
+ L:[['kenh-video',1],['kenh-video',2],['content-goc',10],['tam-ly-trend',6],['kenh-video',3],['kenh-video',4],['kenh-video',5],['video-viral',1],['video-viral',2],['video-viral',3],['video-viral',4],['video-viral',5],['video-viral',6],['video-viral',7],['video-viral',8],['viet-content',6],['kenh-video',6],['viet-content',7],['cong-thuc',7],['storytelling',30]]},
 {n:'SEO và AEO',m:'Để khách và AI tìm thấy Annaloop: từ khóa, bài chuẩn SEO, cụm chủ đề, tối ưu để AI trích dẫn.',ra:'Dàn ý một bài web chuẩn SEO cho annaloop.com.',
  L:[['seo-aeo',1],['seo-aeo',2],['seo-aeo',3],['cong-thuc',5],['seo-aeo',4],['cong-thuc',6],['seo-aeo',5],['seo-aeo',6],['seo-aeo',7],['seo-aeo',8]]},
 {n:'Thực hành có người kèm cho Annaloop',m:'Áp tất cả vào chuyện thật của Annaloop, mỗi buổi nộp một bài và được chấm thang 10.',ra:'Bài tốt nghiệp: một câu chuyện thật của Annaloop đủ để đăng.',
@@ -3154,6 +3354,7 @@ const C=[
 {id:'tam-ly-trend',n:'Tâm lý học content và tạo trend',Z:['Tâm lý học content','Đọc trend và tạo lan truyền','Dùng có trách nhiệm'],L:L_TT},
 {id:'ke-hoach',n:'Lập kế hoạch và vận hành content',Z:['Chiến lược và mục tiêu','Ý tưởng và chủ đề','Kênh và kế hoạch','Chiến dịch và vận hành'],L:L_KH},
 {id:'kenh-video',n:'Kênh social, video và AI',Z:['Social','Video','AI'],L:L_KV},
+{id:'video-viral',n:'Công thức video viral: nghiên cứu 23 kênh',Z:['Hiểu vì sao viral','Tám công thức','Tự làm và tự đo'],L:L_VR,bl:'Nguồn'},
 {id:'seo-aeo',n:'SEO và AEO',Z:['Nền tảng SEO','Làm nội dung SEO','AEO: tối ưu cho AI'],L:L_SEO},
 {id:'kem-annaloop',n:'Lớp kèm storytelling cho Annaloop',Z:['Nền móng câu chuyện','Chất liệu và nhân vật','Kỹ thuật kể','Kể cho kênh và khách','Tốt nghiệp'],L:L_KEM}
 ];
@@ -3234,7 +3435,7 @@ svg.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDef
 function field(id,lab,val,type){return `<div><label for="${id}">${lab}</label><input type="${type||'number'}" min="0" id="${id}" value="${esc(val)}"></div>`}
 function lesson(){
  const c=course(),i=curOf(c),l=c.L[i],K=c.id+':'+i,N=c.L.length;
- const tbl=l.tbl?`<div class="scroll"><table class="stack"><thead><tr>${l.tbl.slice(0,-1).map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${l.tbl[l.tbl.length-1].map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:'';
+ const tbl=l.tbl?`<div class="scroll"><table class="stack${c.bl?' lab':''}"><thead><tr>${l.tbl.slice(0,-1).map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${l.tbl[l.tbl.length-1].map(r=>`<tr>${r.map((x,k)=>`<td data-h="${esc(l.tbl[k])}">${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:'';
  let tool='';
  if(l.calc)tool=`<div class="panel" style="margin-top:24px"><h3>Máy tính chỉ số</h3><div class="calc">${field('cR','Tiếp cận',12000)+field('cI','Hiển thị',20000)+field('cE','Tương tác',540)+field('cC','Click',300)+field('cV','Chuyển đổi',12)}</div><div class="res" id="cOut"></div><p class="note">Số điền sẵn là ví dụ. Thay bằng số của bài bạn.</p></div>`;
  if(l.ltv)tool=`<div class="panel" style="margin-top:24px"><h3>Máy tính CAC và LTV</h3><div class="calc">${field('lM','Chi marketing / tháng (đ)',6000000)+field('lN','Khách mới / tháng',150)+field('lA','Giá trị đơn TB (đ)',45000)+field('lF','Số lần mua / khách',8)+field('lG','Biên lợi nhuận gộp (%)',55)}</div><div class="res" id="lOut"></div><p class="verdict" id="lVer"></p><p class="note">Số điền sẵn là ví dụ tiệm trà sữa trong bài.</p></div>`;
@@ -3253,7 +3454,7 @@ function lesson(){
  if(st===2)body=`<p class="note">Làm theo từng bước, có ví dụ và mẫu để dùng ngay.</p><h3>Các bước làm</h3><ol class="steps">${(l.th||[]).map(s=>`<li><b>${s[0]}</b><span>${s[1]}</span></li>`).join('')}</ol><div class="ex"><b>Ví dụ mẫu</b>${l.ex}</div>${tool}${l.mau?`<div class="tplbox"><div class="tplhead"><h3>Mẫu dùng ngay</h3><button class="b" id="tCopy" type="button">Chép mẫu</button></div><pre class="tpl">${esc(l.mau)}</pre></div>`:''}<p class="lead" style="margin-top:22px"><b>Bài tập:</b> ${l.task}</p>`;
  const nav=st<2?`<button class="b p" id="stNext" type="button">Tiếp: ${STG[st+1]}</button>`:'';
  $('lesson').innerHTML=`<article>
-  <p class="kicker">${c.n}, bài ${i+1} trên ${N}, chặng ${c.Z[l.z]}${stepOf(K)>=0?`. <a href="#lo-trinh">Bước ${stepOf(K)+1} trong lộ trình</a>`:''}</p><h2>${l.t}</h2><p class="lead">${l.lead}</p>${l.bk?`<p class="bkline">Sách: ${l.bk}</p>${l.nt?`<p class="note">${l.nt}</p>`:''}`:''}
+  <p class="kicker">${c.n}, bài ${i+1} trên ${N}, chặng ${c.Z[l.z]}${stepOf(K)>=0?`. <a href="#lo-trinh">Bước ${stepOf(K)+1} trong lộ trình</a>`:''}</p><h2>${l.t}</h2><p class="lead">${l.lead}</p>${l.bk?`<p class="bkline">${c.bl||'Sách'}: ${l.bk}</p>${l.nt?`<p class="note">${l.nt}</p>`:''}`:''}
   <div class="stg" role="tablist" aria-label="Các bước học">${STG.map((s,k)=>`<button type="button" role="tab" data-s="${k}" aria-selected="${k===st}">${seen.includes(k)?'✓ ':''}${k+1}. ${s}</button>`).join('')}</div>
   ${body}
   <div class="btns">${st?`<button class="b" id="stPrev" type="button">Quay lại: ${STG[st-1]}</button>`:''}${nav}</div>
