@@ -176,6 +176,23 @@ footer{font-size:14px;color:var(--mute)}
 .home{display:inline-block;color:var(--mute);text-decoration:none;font-size:14px;margin-bottom:10px;min-height:32px}
 .home:hover{color:var(--ink)}
 @media(max-width:640px){.stack.lab td:not(:first-child)::before{content:attr(data-h) ": ";color:var(--mute);font-size:14px}.stack.lab td:first-child{font-weight:700}}
+input[type=search]{width:100%;font:inherit;font-size:17px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-height:48px}
+#kF{margin-top:14px}
+#kList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start;margin-top:12px}
+.kc{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.kc[open]{grid-column:1/-1}
+.kc summary{padding:12px 16px;font-weight:400}
+.kc summary>span{display:block}
+.kc em{display:block;font-style:normal;font-size:13px;font-weight:600;color:var(--brown)}
+.kc b{line-height:1.35}
+.kc small{display:block;font-size:14px;color:var(--mute);line-height:1.45;margin-top:2px}
+.kb{padding:0 16px 16px;max-width:75ch}
+.kb p{margin:8px 0}.kb ul{margin:4px 0;padding-left:20px}.kb li{margin:4px 0}
+.kx{padding:10px 14px;background:var(--sand);border-radius:10px}
+.kb a:not(.b){color:var(--ink)}
+.kb a.b{display:inline-flex;align-items:center;font-weight:600;font-size:15px;min-height:44px;padding:8px 16px;border-radius:999px;background:var(--mag);color:#fff;text-decoration:none}
+#kMore[hidden]{display:none}
+@media(max-width:760px){#kList{grid-template-columns:minmax(0,1fr)}#kF{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}#kF button{flex:none}}
 </style>
 </head>
 <body>
@@ -192,7 +209,7 @@ footer{font-size:14px;color:var(--mute)}
   <div class="nextstep" id="nextStep"></div>
   <div class="tracks" id="tracks" role="tablist" aria-label="Chọn khóa học"></div>
   <div class="fig" id="mapbox" aria-label="Bản đồ lộ trình của khóa đang chọn"><svg id="map"></svg></div>
-  <nav aria-label="Mục"><a href="#lo-trinh">Lộ trình từng bước</a><a href="#lesson" id="navLesson">Bài đang học</a><a href="#the-on">Thẻ ôn thuật ngữ</a><a href="#xuong-hook">Xưởng viết hook</a><a href="#tu-dien">Từ điển</a><a href="#tu-sach">Tủ sách</a></nav>
+  <nav aria-label="Mục"><a href="#kho-kien-thuc">Kho kiến thức</a><a href="#lo-trinh">Lộ trình từng bước</a><a href="#lesson" id="navLesson">Bài đang học</a><a href="#the-on">Thẻ ôn thuật ngữ</a><a href="#xuong-hook">Xưởng viết hook</a><a href="#tu-dien">Từ điển</a><a href="#tu-sach">Tủ sách</a></nav>
  </div>
 </header>
 
@@ -203,6 +220,18 @@ footer{font-size:14px;color:var(--mute)}
  <h2>Lộ trình học từng bước</h2>
  <p class="sub">Toàn bộ bài trong các khóa được xếp lại thành các bước, học theo thứ tự từ trên xuống. Mỗi bước có mục tiêu và một thứ bạn làm ra được. Bài đã xong có dấu ✓; tiến độ vẫn tính chung với từng khóa.</p>
  <div id="ltList"></div>
+</div></section>
+
+<section class="band" id="kho-kien-thuc"><div class="wrap">
+ <h2>Kho kiến thức</h2>
+ <p class="sub">Tra nhanh khi đang viết bài hoặc sắp quay. Gõ điều bạn cần, có dấu hay không dấu đều được.</p>
+ <label for="kq">Tìm trong kho</label>
+ <input type="search" id="kq" placeholder="Ví dụ: mở đầu, giá, storytelling, đố vui" autocomplete="off">
+ <div class="chips" id="kF" role="group" aria-label="Lọc kho kiến thức"></div>
+ <p class="note" id="kCount" aria-live="polite"></p>
+ <div id="kList"></div>
+ <div class="btns"><button class="b" id="kMore" type="button">Xem thêm</button></div>
+ <p class="note">Số view của video mẫu xem ngày 22/12/2026. Cách giải thích vì sao video hiệu quả là nhận định, không phải kết luận chắc chắn.</p>
 </div></section>
 
 <section class="band tools"><div class="wrap">
@@ -3189,6 +3218,142 @@ q:[['Dấu hiệu sản phẩm bị gắn thêm là gì?',['Sản phẩm xuất 
 ['So sánh hai video thế nào cho công bằng?',['So ngay sau khi đăng','Chỉ so lượt thích','So video mới với video cũ nhất','Xem sau cùng số ngày kể từ lúc đăng'],3,'Video cũ có nhiều thời gian tích view hơn.']],
 task:'Lập kế hoạch thử ba video cho kênh của bạn theo mẫu. Ghi ngày sẽ xem số liệu.'}
 );
+// Kho kiến thức: thẻ viết tay (KK), video mẫu (KV), kênh (KN). Mẫu điền, ý trong bài, thuật ngữ được app.js tự gom.
+const KG=['Công thức video','Câu mở đầu','Giữ người xem','Tìm ý tưởng','Kể chuyện','Viết và sửa bài','Bán hàng khéo','Đăng nhiều kênh','Đo và thử','Trung thực'];
+// [nhóm, tên, tóm tắt, [ý], ví dụ hoặc câu mẫu, [khóa, số bài]]
+const KK=[
+[0,'Số tiền nhỏ làm được gì','Đưa một số tiền, rồi cho người xem theo dõi nó mua được gì.',['Giây đầu: tiền trên tay và mục tiêu.','Đoạn giữa: hiện số tiền còn lại sau mỗi lần mua.','Chỗ khó: gần hết tiền mà còn thiếu một món.','Kết: thành phẩm và tổng tiền, cộng phải khớp.'],'“Với [số tiền], hôm nay làm được gì?”',['video-viral',4]],
+[0,'Giá gây tranh luận, rồi nói lý do','Nói giá trước, nhận điều người xem đang nghĩ, sau đó giải thích bằng vật thật.',['Đưa nguyên liệu đơn giản lên trước máy.','Nói giá trong vài giây đầu.','Nhận lời chê nếu nó đúng.','Mỗi lý do đi kèm một thứ nhìn thấy.','Cuối video nhường người xem một ý.'],'“Đây là [nguyên liệu]. Tôi bán [giá]. Nhiều người bảo đắt. Đúng là đắt, vì…”',['video-viral',4]],
+[0,'Mời người lạ chọn','Một người phải chọn giữa hai điều khác xa nhau, rồi làm thử.',['0–2 giây: thấy ngay hai lựa chọn.','Một, hai người từ chối trước khi có người nhận.','Điều kiện khó lộ dần.','Kết bằng một câu nói đời thường của người chơi.'],'“[Số nhỏ] hay [số lớn] ạ? Lấy [số lớn] thì phải [việc hơi ngại].”',['video-viral',5]],
+[0,'Đố vui cho người xem cùng chơi','Hỏi câu đầu ngay, nói luật sau.',['Câu đầu ai cũng trả lời được.','Hiện số câu còn lại hoặc đồng hồ.','Câu khó nhất nằm gần cuối.','Kiểm đáp án bằng hai nguồn.'],'“[Tác phẩm quen] là của ai?”',['video-viral',5]],
+[0,'Người xem biết đáp án, người chơi thì không','Hiện đáp án cho người xem từ khung đầu. Họ sốt ruột và muốn nhắc giúp.',['Đáp án to trên hình, kèm đồng hồ.','Người chơi được hỏi để thu hẹp dần.','Giữ các câu đoán gần đúng.','Đoán ra khi sắp hết giờ thì hay nhất, nhưng không dàn xếp.'],'“Bạn có [số] giây để đoán [thứ người xem đang thấy].”',['video-viral',5]],
+[0,'Va chạm nhỏ, gỡ có duyên','Khách nói một câu khó xử, quán hoặc thợ tìm cách gỡ.',['Để khách nói trước, bỏ lời chào.','Mỗi người xuất hiện làm lộ thêm một phần lý do.','Đưa ra cách sửa cụ thể.','Diễn lại thì ghi rõ là diễn lại.'],'“Sao [món, sản phẩm] này lại [thiếu, sai, khác]?”',['video-viral',6]],
+[0,'Làm lén hoặc sai chỗ','Khung hình cho thấy cùng lúc việc đang làm và người không được biết.',['Giây 0 thấy ngay điều sai chỗ.','Mỗi lúc làm liều hơn một chút.','Bị phát hiện, hoặc thoát trong gang tấc.','Kết bằng một câu ngắn hoặc không cần lời.'],'Mẹ nấu ăn khuya, con đang ngủ ngay phía sau.',['video-viral',6]],
+[0,'Một ý tưởng, một hình lạ','Mở bằng một vật hoặc con số khác thường trên cảnh thật, rồi giải thích.',['Hình lạ hoặc con số trong 4 giây đầu.','Nó giải quyết việc gì?','Vì sao hiệu quả?','Hỏi người xem: ở đây làm được không?'],'“[Ai] mất [con số có nguồn] mỗi năm, chỉ vì [nguyên nhân nhỏ].”',['video-viral',7]],
+[0,'Bảng học che đáp án','Cho thấy cả bảng từ đầu, che phần đáp án rồi lật dần.',['Từ quá dễ hoặc quá khó đều mất vui.','Dừng một nhịp trước khi lật.','Nhìn bảng biết còn mấy câu nữa.','Có thể để trống dòng cuối cho người xem trả lời.'],'Bảng 4 dòng, che cột phải, dòng cuối để dấu hỏi.',['video-viral',7]],
+[0,'Danh sách đáng lưu','Nói rõ người xem học được gì, đưa đủ trong một video.',['3–10 mục cùng loại.','Mỗi mục một hình, một dòng chữ to.','Cuối video hiện bảng đủ các mục.','Đo bằng lượt lưu, không chỉ view.'],'“5 chỗ cần đo trước khi [việc].”',['video-viral',7]],
+[0,'Đúng cảnh của mình','Lấy một tình huống mà cả một nhóm người gặp mỗi ngày.',['Gọi tên nhóm người bằng hình hoặc chữ.','Một tình huống, đẩy lên một nấc.','Cú lật rồi dừng ngay.','Khoảng 15–50 giây là thường gặp.'],'Người giao hàng gọi khách ở nơi đông người.',['video-viral',6]],
+
+[1,'Bảy kiểu mở đầu','Chọn kiểu theo chuyện thật bạn có.',['Con số: có [số tiền], làm được gì?','Lời mời: bạn chọn A hay B?','Câu hỏi có thể đoán được.','Mâu thuẫn: sao món này lại thiếu?','Trước và sau: hôm qua thế này, giờ thế kia.','Bẻ lái: tưởng là A, hóa ra là B.','Vào thẳng cảnh: ai, ở đâu, đang làm gì.'],'',['video-viral',2]],
+[1,'Vật thật ở giữa khung','Đưa thứ quan trọng nhất vào hình ngay từ giây 0.',['Tiền, nguyên liệu, vật bị hỏng, bảng bị che.','Người ở xa và đường vắng khó làm ai dừng lại.','Chữ trên hình nên bổ sung, không thay cho hình.'],'Thử: tắt tiếng, nhìn một khung, người khác đoán được chuyện gì không?',['video-viral',2]],
+[1,'Viết câu mở đầu sau cùng','Khi đã có cả bài, bạn mới biết đoạn nào đáng đưa lên đầu.',['Đọc lại bài, gạch 3 chi tiết lạ nhất.','Chọn chi tiết mà phần sau có giải thích.','Bỏ câu nào hứa điều bài không có.'],'',['kenh-video',4]],
+[1,'Từ câu nghĩ thầm tới câu mở','Bắt đầu từ điều người xem đang nghĩ mà chưa nói.',['“Thử đủ cách rồi mà không được” → nói vì sao cách cũ hỏng.','“Bỏ nhiều mà nhận ít” → kể một chuyện nhỏ gây hậu quả lớn.','“Hoàn cảnh mình không cho phép” → công nhận khó khăn, rồi chỉ phần làm được.','“Chẳng ai hiểu mình” → tả đúng việc họ đang chịu.'],'Phần sau câu mở phải có chuyện hoặc cách giúp thật.',['tam-ly-trend',5]],
+[1,'Hình, chữ, lời cùng nói một ý','Trong 3–5 giây đầu, người xem nên hiểu ý chính từ hình, chữ hoặc lời.',['Hình: việc đang xảy ra.','Chữ: con số hoặc luật chơi.','Lời: điều chưa biết.','Đừng để ba thứ nói ba chuyện khác nhau.'],'',['kenh-video',4]],
+[1,'Câu mở đầu nên tránh','Những câu này khiến người xem chưa biết vì sao phải ở lại.',['“Chào mọi người, hôm nay mình sẽ…”','“3 điều bạn cần biết, xem đến cuối nhé.”','“Ưu đãi lớn tháng này.”','“Bạn có biết?” mà không nói biết điều gì.'],'Đổi thành một người, một việc và một điều chưa biết.',['video-viral',2]],
+
+[2,'Bản đồ thời gian cho video khoảng một phút','Mỗi đoạn có một việc riêng.',['0–3 giây: người hoặc vật, điều chưa biết.','3–10 giây: luật chơi hoặc lý do quan tâm.','10–20 giây: khó khăn đầu tiên.','20–40 giây: bằng chứng, mỗi cảnh một điều mới.','40–50 giây: lúc có thể hỏng.','Cuối: trả lời câu mở đầu.'],'Video 15–20 giây chỉ cần tình huống, tăng dần, cú chốt.',['video-viral',3]],
+[2,'Phải có điều có thể hỏng','Nếu mọi thứ chắc chắn thành công, người xem không cần chờ.',['Hết giờ, hết tiền, hết lượt.','Người khác không đồng ý.','Vật không vừa, món không kịp.','Lấy khó khăn có thật, không dựng để câu bình luận.'],'“Tấm này có vào được cửa không?”',['video-viral',3]],
+[2,'Mỗi cảnh thêm một điều mới','Nhịp nhanh đến từ thông tin mới, chưa chắc từ việc cắt nhiều.',['Viết một dòng cho mỗi cảnh: người xem biết thêm gì?','Hai cảnh cùng một dòng thì bỏ một.','Có thể giữ một cảnh dài nếu bên trong luôn có thay đổi.'],'',['video-viral',3]],
+[2,'Nhắc trước, trả lời sau','Đưa ra một chi tiết rồi để gần cuối mới giải thích.',['Chi tiết phải đủ rõ để người xem nhớ.','Nhắc lại một lần ở giữa nếu video dài.','Nhất định phải trả lời.'],'“Cái lỗ nhỏ này lát nữa cứu cả bộ tủ.”',['storytelling',10]],
+[2,'Tám cách giữ người xem','Chọn hai hoặc ba cách, đừng dùng hết.',['Hé kết quả trước.','Một chi tiết bất thường.','Hạn chót.','Nhắc trước, trả lời sau.','Khó khăn nối tiếp.','Dừng ở lúc chưa xong.','Đếm số mục còn lại.','Câu cuối nối lại câu đầu.'],'',['storytelling',10]],
+[2,'Vì sao người ta bình luận, gửi, lưu','Mỗi hành động cần một lý do khác nhau.',['Bình luận: có chỗ để đoán, đùa, góp kinh nghiệm.','Gửi: nghĩ ngay tới một người bạn.','Lưu: có thứ sẽ cần dùng lại.','Thích: thấy vui, đẹp hoặc nể.'],'Trước khi quay, viết: “Người xem sẽ gửi cho ___ vì ___.”',['video-viral',3]],
+
+[3,'Đi ngược từ câu khách hỏi','Câu hỏi thật là nguồn ý tưởng dễ dùng nhất.',['Ai đang cần gì?','Mình trả lời họ điều gì?','Có chuyện thật nào chứng minh câu trả lời?'],'Hỏi người trực tiếp gặp khách: “Câu nào khó trả lời nhất?”',['viet-content',2]],
+[3,'Ba lớp trong một người','Mỗi bài nên nói với một lớp. Đây là cách nhìn của giảng viên, không phải lý thuyết tâm lý đã kiểm chứng.',['Gia đình: muốn được quan tâm và yên tâm.','Bạn bè, tình cảm: muốn được kết nối.','Công việc, tiền bạc: muốn được tôn trọng và tiến lên.'],'Cùng một căn bếp: bữa cơm của mẹ, bạn bè tới chơi, hoặc khoản tiền tiết kiệm được.',['tam-ly-trend',1]],
+[3,'Một ngày của người xem','Đi theo họ từ sáng tới tối để tìm lúc họ cần bài của bạn.',['Lúc thức dậy họ vội gì?','Trên đường và ở chỗ làm họ bực gì?','Buổi trưa họ xem gì cho nhẹ đầu?','Buổi tối họ mong điều gì?'],'Ghi 4 mốc giờ, mỗi mốc một việc và một câu nghĩ thầm.',['tam-ly-trend',1]],
+[3,'Chủ đề quen, góc lạ','Giữ chủ đề ai cũng hiểu, thêm một điều làm nó khác.',['Thêm giới hạn: 25.000đ, 5 phút, một lần thử.','Đổi chỗ: người giao hàng ở hồ bơi.','Đổi người: một chú đi thể dục trả lời câu sử.','Nói điều khó nói: nhận là mình bán đắt.'],'',['video-viral',1]],
+[3,'Dùng trend mà không chạy theo','Lấy cảm xúc hoặc cách kể của trend, thay bằng chuyện của mình.',['Trend này nói hộ cảm xúc gì?','Thương hiệu có chuyện thật cùng cảm xúc đó không?','Không có thì bỏ qua.','Không dùng tai nạn, bi kịch, chuyện chính trị để bán hàng.','Nhạc và lời bài hát có thể vướng bản quyền.'],'',['tam-ly-trend',4]],
+[3,'Mượn khung, không chép bài','Phân tích một bài tốt để học cách sắp xếp.',['Chia bài mẫu thành mở, thân, kết.','Ghi mỗi phần làm việc gì.','Giữ khung, thay toàn bộ chuyện và ví dụ.','Không chép lời, không lấy hình.'],'',['storytelling',30]],
+
+[4,'Câu chuyện trong hai câu','Chưa viết được hai câu này thì có thể chưa có chuyện.',['Trước đây, [ai] [làm hoặc nghĩ gì].','Bây giờ, [người đó] [khác đi thế nào].','Trước và sau phải khác nhau bằng thứ thấy được.'],'“Trước đây chị để tủ bếp tính sau. Bây giờ chị đo chỗ đặt tủ trước khi xây tường.” (minh họa)',['storytelling',28]],
+[4,'Một lần cụ thể','Kể một buổi, một nơi, một người. Đừng tóm tắt cả mười năm.',['Khi nào, ở đâu?','Có những ai?','Chuyện gì đã xảy ra?','Điều gì cản lại?'],'“Chiều mưa hôm đó, thợ đứng trước cửa hẻm với tấm tủ dài hơn cửa.” (minh họa)',['storytelling',28]],
+[4,'Khung bốn bước','Mỗi bước viết một hoặc hai câu trước khi viết lời.',['Bối cảnh: ai, ở đâu, muốn gì.','Trở ngại: điều gì cản.','Chợt hiểu ra: họ nghĩ khác đi vì điều gì.','Kết quả: việc gì đã thay đổi.'],'',['storytelling',2]],
+[4,'Điều lo bên trong','Vấn đề bên ngoài dễ thấy, điều lo bên trong mới làm người xem đồng cảm.',['Bên ngoài: nhà chật.','Bên trong: sợ con lớn lên không có góc riêng.','Chỉ viết điều người đó đã nói hoặc xác nhận.'],'',['storytelling',3]],
+[4,'Người cố gắng dễ thương hơn người hoàn hảo','Cho thấy lúc lúng túng, làm lại, phân vân.',['Đặt chỗ yếu ở đầu chuyện.','Kể việc họ đã làm.','Cuối chuyện họ phải khác đi một chút.','Đừng biến khó khăn thành lời than dài.'],'',['storytelling',3]],
+[4,'Kho chuyện của riêng bạn','Ghi ngay khi chuyện vừa xảy ra, lúc còn nhớ lời nói.',['Ngày và nơi.','Người có mặt.','Một câu nói thật.','Một chi tiết nhìn, nghe hoặc sờ được.','Ai cho phép kể?'],'Ghi âm 30 giây trên điện thoại sau mỗi lần gặp khách.',['hoc-tu-sach',5]],
+
+[5,'Đổi tính từ thành việc làm','Người đọc tin điều nhìn thấy hơn lời khen.',['“Thợ kỹ tính” → “thợ đo lại khe tủ hai lần”.','“Khách rất vui” → “khách mở ngăn kéo thêm ba lần”.','Không có việc làm thật để tả thì bỏ câu khen.'],'',['storytelling',4]],
+[5,'Cắt bài còn một ý','Tóm bài trong một câu. Cần chữ “và” hai lần thì bài đang ôm nhiều ý.',['Viết câu tóm tắt.','Bỏ đoạn không giúp câu đó.','Để ý bị bỏ cho bài sau.'],'',['viet-content',4]],
+[5,'Thử thay tên','Thay tên thương hiệu khác vào bài. Nếu vẫn đúng, bài còn quá chung.',['Thêm một con số thật.','Thêm một nơi hoặc một người có thật.','Thêm cách làm chỉ mình có.'],'',['viet-content',4]],
+[5,'Nhịp câu dễ đọc','Xen câu ngắn với câu vừa. Đọc thành tiếng để nghe chỗ vấp.',['Một câu một ý.','Ba câu liền nhau cùng độ dài thì sửa một câu.','Từ chuyên môn cần có một câu giải thích.','Ý quan trọng đứng riêng một dòng.'],'',['viet-content',4]],
+[5,'Khoe mà không khó chịu','Để việc làm cho thấy bạn giỏi.',['Kể chi tiết người trong nghề mới để ý.','Nói “nhiều nhà hay…” thay vì chê người đọc.','Phần nói về mình nên ngắn, khoảng một phần năm bài trở xuống.','Đừng than để được khen.'],'',['storytelling',29]],
+[5,'Sáu lần đọc lại','Mỗi lần chỉ soát một thứ.',['Đúng: dữ kiện có nguồn không?','Rõ: người mới có hiểu không?','Riêng: chi tiết nào chỉ mình có?','Gọn: bỏ được câu nào?','Đủ: cuối bài trả lời câu đầu chưa?','Tự nhiên: đọc thành tiếng có giống người nói không?'],'',['viet-content',7]],
+
+[6,'Ba vai cho sản phẩm','Cho sản phẩm một việc để làm trong câu chuyện.',['Dụng cụ: được dùng để hoàn thành việc.','Phần thưởng: người chơi mong nhận được.','Lời giải: gỡ được vấn đề đã nêu.'],'Bỏ sản phẩm ra, nếu chuyện không thiếu gì thì vai đó chưa ổn.',['video-viral',8]],
+[6,'Bài có lời mời mua','Năm bước, không cần dọa.',['Việc khó khách gặp hằng ngày.','Làm hoặc không làm thì khác gì, chỉ nói điều có thật.','Vì sao cách cũ chưa ổn, kèm một chuyện thật.','Sản phẩm giúp ở chỗ nào.','Mời một việc nhỏ và rõ.'],'“Gửi kích thước góc bếp, mình chỉ chỗ nên đo thêm.”',['viet-content',5]],
+[6,'Bước đầu tiên thật nhỏ','Người chưa sẵn sàng mua vẫn có thể làm một việc dễ.',['Xem mẫu.','Gửi một tấm ảnh để hỏi.','Lưu danh sách.','Đến xem tận nơi.','Mỗi bài chỉ mời một việc.'],'',['viet-content',5]],
+[6,'Trả lời câu “sao đắt vậy?”','Đừng vội cãi. Tách giá thành những thứ nhìn thấy.',['Nhận điểm đúng trong câu hỏi.','Chỉ ra 2–3 chỗ tạo nên giá.','Nói chỗ nào không cần loại đắt.','Để khách chọn theo nhu cầu.'],'“Tiền nằm ở ba chỗ. Còn chỗ này thì không cần loại đắt.”',['video-viral',4]],
+[6,'Bốn thứ giúp người xem làm theo','Cả bốn phải có thật.',['Lý do: họ được gì, thấy được hay đo được.','Cách làm: bước đầu đơn giản.','Căn cứ: vì sao cách này được.','Thái độ: mời, không ép.'],'',['tam-ly-trend',6]],
+
+[7,'Một bài gốc thành nhiều bài','Mỗi bài mới lấy một ý và kể trọn ý đó.',['Gạch các ý đứng riêng được: con số, hiểu lầm, công đoạn, mẹo, chuyện.','Bỏ ý cần đọc cả bài mới hiểu.','Chọn ý hợp thói quen của từng kênh.','Viết câu đầu của các bài cạnh nhau. Giống nhau thì viết lại.'],'',['nen-tang',9]],
+[7,'Kênh nào hợp ý nào','Người dùng mở mỗi kênh vì một lý do khác.',['Web: tìm câu trả lời đầy đủ.','Facebook: đọc chuyện, bàn luận.','Instagram: ngắm, lưu trình tự ngắn.','LinkedIn: học điều có ích cho nghề.','TikTok, Reels: xem việc lạ, học nhanh.','Email, Zalo: nhận điều liên quan tới mình.'],'',['nen-tang',7]],
+[7,'Một ý, ba lối vào','Ý tốt có thể đăng lại nếu đổi cách vào.',['Kết quả: đưa thứ đã làm ra lên trước.','Sai lầm: kể chỗ từng làm sai.','Câu hỏi: trả lời điều khách thật sự hỏi.','Đổi cả câu đầu, hình và lời mời.'],'',['nen-tang',9]],
+[7,'Biến video thành bài chữ','Người đọc không thấy hình, nên cần thêm bối cảnh.',['Giữ câu nói thật hay nhất.','Bỏ từ đệm và câu lặp.','Tả điều video đã cho thấy.','Thêm ảnh ở chỗ khó hình dung.'],'',['nen-tang',9]],
+
+[8,'Tính mức giữa của kênh','Con số này cho biết một video bình thường được bao nhiêu view.',['Lấy 10–20 video đã đăng ít nhất 7 ngày.','Xếp view từ thấp đến cao.','Lấy số đứng giữa. Nếu có hai số giữa thì lấy trung bình của chúng.','So video mới với số này.'],'2.000, 3.000, 4.000, 9.000, 200.000 → mức giữa là 4.000.',['video-viral',1]],
+[8,'Thử ba video','Cùng công thức, ba tình huống khác nhau.',['Giữ khung và độ dài gần nhau.','Đăng gần ngày nhau, xem sau cùng số ngày.','Từ hai video gấp đôi mức giữa: làm tiếp.','Cả ba thấp hơn: đổi công thức.','Còn lại: đổi câu mở đầu rồi thử thêm.'],'Ngưỡng này là quy ước dễ dùng, không phải luật của nền tảng.',['video-viral',8]],
+[8,'Đọc số để biết sửa chỗ nào','Mỗi số chỉ về một đoạn khác nhau.',['Rời ngay ở 3 giây đầu: xem lại hình và câu mở.','Rời ở giữa: thiếu điều mới hoặc giới thiệu dài.','Xem hết nhưng ít gửi: chưa rõ gửi cho ai.','Nhiều view mà không ai hỏi: sản phẩm hoặc lời mời chưa rõ.'],'Đây là gợi ý để kiểm tra, chưa phải kết luận.',['nen-tang',8]],
+[8,'Khi chuỗi video giảm dần','Trong nghiên cứu, 16 trên 23 chuỗi có nửa sau thấp hơn nửa đầu.',['Đợi đủ số ngày rồi mới so.','Giữ khung, đổi địa điểm, người hoặc câu hỏi.','Ba tập liền giảm thì tạm nghỉ hoặc đổi thử thách.','Đừng bỏ chỉ vì một tập thấp.'],'',['video-viral',8]],
+[8,'Đổi một thứ mỗi lần','Muốn biết điều gì có tác dụng, giữ phần còn lại giống nhau.',['Bản A và B cùng nội dung.','Chỉ đổi 3 giây đầu, hoặc chỉ đổi lời mời.','Ghi trước mình sẽ xem số nào.','Một cặp chỉ cho gợi ý, cần lặp lại.'],'',['video-viral',8]],
+
+[9,'Câu hỏi chốt trước khi đăng','Nếu khách biết hết cách bài này được làm, họ có thấy bị lừa không?',['Có: viết lại.','Chưa chắc: ghi rõ phần diễn lại, tài trợ hoặc giả định.','Không: đăng được, sau khi kiểm dữ kiện.'],'',['tam-ly-trend',7]],
+[9,'Những thứ không dùng','Chúng có thể kéo view nhưng làm mất lòng tin.',['Người quen giả làm khách hoặc người lạ.','Bình luận, đánh giá giả.','“Chỉ còn 3 suất” khi không đúng.','Cố ý nói sai để có bình luận.','Hứa kết quả không chứng minh được.','Chê người dùng thương hiệu khác.'],'',['tam-ly-trend',7]],
+[9,'Kể chuyện của người khác','Xin phép trước, nhất là khi có mặt, tên hoặc nhà của họ.',['Nói rõ video đăng ở đâu.','Cho họ xem lại phần nhạy cảm.','Không đồng ý thì không đăng.','Có thể kể không tên và bỏ chi tiết nhận ra được.'],'',['storytelling',17]],
+[9,'Kiểm một con số','Con số sai làm hỏng cả bài đúng.',['Nguồn đầu tiên là ai?','Số của năm nào, nơi nào?','Có đang so hai thứ khác nhau không?','Tính lại phép cộng và phần trăm.','Chưa có nguồn thì ghi [hỏi], chưa đăng.'],'',['viet-content',7]]
+];
+// [công thức, kênh, id, triệu/nghìn view, giây, điều xảy ra, điều nên học]
+const KV=[
+['Số tiền nhỏ','comque.duongbau','7508243441369812242','17,1 triệu',58,'Khách có 200.000đ và hỏi ăn trưa được món gì.','Số tiền là câu hỏi, thực đơn là câu trả lời.'],
+['Số tiền nhỏ','kieuhanareal','7644157300906773767','6,9 triệu',174,'Đi chợ mua bữa sáng với 25.000đ rồi ngồi ăn.','Số tiền còn lại giữ mạch cho video dài.'],
+['Số tiền nhỏ','bear.vietnam.official','7652595963382500626','6,4 triệu',44,'Người bán hàng quyết định món nước làm từ 10.000đ.','Máy của hãng được dùng, không cần giới thiệu.'],
+['Số tiền nhỏ','kieuhanareal','7646325314271874312','3,9 triệu',106,'Thử mua bữa sáng chỉ với 10.000đ.','Giảm số tiền là một cách làm mới chuỗi.'],
+['Giá gây tranh luận','comque.duongbau','7506370739059166471','18,9 triệu',51,'Cô chủ cầm ba quả trứng, nói giá món trứng chiên 110.000đ rồi giải thích.','Nhận là đắt trước khi nêu lý do.'],
+['Giá gây tranh luận','comque.duongbau','7506718458437111047','18,4 triệu',73,'Khách thắc mắc vì sao đĩa trứng đắt hơn chỗ khác.','Cùng một món, đổi người đặt câu hỏi.'],
+['Giá gây tranh luận','comque.duongbau','7506006618413305106','13,7 triệu',43,'So tô canh thường được miễn phí với tô canh cua 140.000đ.','Bắt đầu từ điều người xem cho là hiển nhiên.'],
+['Giá gây tranh luận','nemnuongdran1968','7684107867342802197','1,2 triệu',79,'Kể lại đĩa cơm 5.000đ ngày xưa để nói về tô bún 5.000đ.','Giá rẻ cũng cần một câu chuyện.'],
+['Mời người lạ','theorbit.sw','7557737603567521031','17,7 triệu',52,'Phối đồ bất ngờ cho một cặp đôi ngoài phố.','Kết quả thấy ngay trên người tham gia.'],
+['Mời người lạ','uachee','7605592886033337620','3,5 triệu',131,'Mời người lạ nhận 500.000đ và nấu một bữa cơm.','Tiền làm người ta dừng, bữa cơm làm người ta ở lại.'],
+['Mời người lạ','have.a.goodnight7','7710239877245259009','1,6 triệu',176,'Người đi đường chọn giữa 50.000đ và 10 triệu kèm điều kiện.','Lựa chọn khó tạo ra sự phân vân.'],
+['Mời người lạ','alo.buudienday','7674988156491549960','3,7 triệu',34,'Người bưu tá phải giao một chiếc điện thoại theo yêu cầu, giấu đồ rồi chỉ chỗ.','Dùng chính việc hằng ngày làm trò chơi.'],
+['Đố vui','namvietceramics','7595847358756441352','13,9 triệu',119,'Một chú đi đường trả lời câu hỏi lịch sử để nhận linh vật gốm.','Sản phẩm là phần thưởng người xem mong chú nhận.'],
+['Đố vui','alo.buudienday','7672015922349051143','5,1 triệu',62,'Có 100 giây để đoán tên một nhân vật lịch sử.','Người xem biết đáp án nên sốt ruột thay.'],
+['Đố vui','sanhlaudailyy','7711339323995589908','3,6 triệu',106,'Khách trả lời 10 câu văn học để nhận món ăn.','Hỏi trước, nói luật sau.'],
+['Đố vui','alo.buudienday','7706883545007951110','3,5 triệu',100,'Kể tên theo bảng chữ cái từ A đến Z.','Luật quen nên không cần giải thích dài.'],
+['Va chạm nhỏ','manhhaisan81','7528656740175318280','8,9 triệu',77,'Khách mua nguyên con cá nhưng không thấy bộ lòng.','Lý do lộ dần qua từng người.'],
+['Va chạm nhỏ','comque.duongbau','7505651870480731410','13 triệu',39,'Cô chủ bị tính 120.000đ một chai nước và phản ứng.','Đổi vai người bán thành người mua.'],
+['Va chạm nhỏ','nemnuongdran1968','7682368047520189717','4,5 triệu',80,'Khách đòi thêm bún và thắc mắc giá.','Cầm gói bún lên để giải thích.'],
+['Va chạm nhỏ','manhhaisan81','7627308331236904199','484 nghìn',70,'Quán trả lời lời chê tôm vỏ mềm.','Dùng kiến thức nghề để gỡ hiểu lầm.'],
+['Đúng cảnh, làm lén','supership.vn','7166804640489557275','8,2 triệu',31,'Người giao hàng gọi loa tìm khách trước cổng trường.','Một hình sai chỗ kể được cả câu chuyện.'],
+['Đúng cảnh, làm lén','kieuhanareal','7603597739930258696','8 triệu',83,'Mẹ ăn khuya khi con đang ngủ phía sau.','Hai người trong một khung tạo hồi hộp.'],
+['Đúng cảnh, làm lén','supership.vn','7165002252158061850','7,4 triệu',17,'Người giao hàng cầm loa tìm khách ở hồ bơi.','Mười bảy giây là đủ cho một cú cười.'],
+['Đúng cảnh, làm lén','chileday09','7605847894104542482','559 nghìn',86,'Trang điểm lén để đi chơi khi bà ở gần.','Nguy cơ bị phát hiện giữ người xem.'],
+['Ý tưởng lạ','buitoloan.fb','1072743305227103','2,9 triệu',28,'Tiệm nail đặt một móng tay khổng lồ trước cửa để kéo khách.','Hình quá cỡ làm người ta tự hỏi.'],
+['Ý tưởng lạ','gocnhincuaivg','7520277764738551058','851 nghìn',102,'Giải thích vì sao ngành dầu cọ Malaysia mất tiền vì thiếu người hái.','Con số lớn cần một nguyên nhân bất ngờ.'],
+['Ý tưởng lạ','gocnhincuaivg','7540598182313544967','750 nghìn',137,'Hai nước đối thủ phải bắt tay vì một quy định mới.','Nghịch lý làm tin khô dễ theo dõi hơn.'],
+['Danh sách, bảng học','riki.nihongobeginners','7645666967688350983','3,1 triệu',20,'Các mức xin lỗi tiếng Nhật, càng trang trọng càng cúi thấp.','Biến kiến thức thành một hình dễ nhớ.'],
+['Danh sách, bảng học','hanki.hsk','7490930257382411527','1,3 triệu',45,'Bảng đếm số tiếng Trung từ 1 đến 100.','Trọn vẹn trong một video nên đáng lưu.'],
+['Danh sách, bảng học','riki.nihongobeginners','7457926274791542034','3,4 triệu',24,'Đoán bài hát từng nghe trong phim.','Ký ức chung là một dạng câu đố.'],
+['Kể thật','nemnuongdran1968','7628615717767646485','1,1 triệu',84,'Chủ quán kể tháng đầu lỗ bao nhiêu và cả năm lỗ thế nào.','Con số thật làm lời kể đáng tin.'],
+['Kể thật','comque.duongbau','7503785007530380551','8,6 triệu',43,'Chuẩn bị đơn 800.000đ nhưng cô chủ nói mình không vui.','Một cảm xúc ngược dự đoán là câu mở tốt.'],
+['Ưu đãi có chuyện','nemnuongdran1968','7646010788183837973','3,4 triệu',39,'Đổi giấy khen lấy một phần nem nướng.','Ưu đãi có ý nghĩa thì đáng kể lại.'],
+['Ưu đãi có chuyện','comque.duongbau','7511179892155829511','10,2 triệu',29,'Món trứng chiên từng bị chê đắt nay được tặng trong vài ngày.','Ưu đãi nối tiếp một câu chuyện người xem đã biết.']
+];
+// [tên, tài khoản, điều kéo view, chi tiết đáng học]
+const KN=[
+['Cơm Quê Dượng Bầu','comque.duongbau','Món ăn kèm mức giá gây chú ý','Nguyên liệu thô trên tay, giá nói trong vài giây đầu.'],
+['Kiều Hana','kieuhanareal','Bữa ăn theo số tiền, chuyện mẹ con','Tình huống kể bằng hình, ít lời.'],
+['Goodnight','have.a.goodnight7','Người lạ chọn tiền hoặc thử thách','Điều kiện đi kèm mới là phần khó.'],
+['Mạnh Hải Sản','manhhaisan81','Va chạm giữa khách và quán','Để khách lên tiếng trước, quán gỡ sau.'],
+['Menow','lookatmenow.vn','Trang điểm có giới hạn thời gian','Người chơi nói nhiều, có lúc suýt không kịp.'],
+['Nem Nướng D’ran','nemnuongdran1968','Giúp người, trả lời thắc mắc','Quay từ chỗ ngồi của khách.'],
+['SuperShip','supership.vn','Tình huống của người giao hàng','Đặt người giao hàng ở chỗ không ai ngờ.'],
+['Sành Lẩu','sanhlaudailyy','Đố vui nhận món ăn','Vào thẳng câu đố, đếm số câu còn lại.'],
+['Alo Bưu Điện Đây','alo.buudienday','Đố có đồng hồ','Cho người xem biết đáp án trước.'],
+['Gốm Nam Việt','namvietceramics','Mời người đi đường trả lời lịch sử','Sản phẩm làm phần thưởng.'],
+['Măng Rừng','mangrungditrek','Thử thách đi rừng, mẫu ảnh đẹp','Đưa mẫu ảnh người xem làm theo được.'],
+['Tiin','tiin.official','Cảnh công sở, đổi nhiều bộ đồ','Gọi đúng một tình huống khi chọn đồ.'],
+['Riki','riki.nihongobeginners','Đố hình, bài hát, bảng học','Một hình thay đổi dần thay cho lời giảng.'],
+['Góc nhìn IVG','gocnhincuaivg','Con số lớn và nghịch lý','Cảnh thật trước, giải thích sau.'],
+['Bùi Tố Loan','buitoloan.fb','Ý tưởng kinh doanh có hình lạ','Mỗi reel một ý, phần lớn dưới 40 giây.'],
+['Hanki','hanki.hsk','Danh sách gọi thẳng tên bài học','Thấy trọn bảng từ đầu.'],
+['Bear','bear.vietnam.official','Số tiền nhỏ, món bán ở văn phòng','Máy là dụng cụ, câu chuyện là món ăn.'],
+['Nét Cuốn','netcuondaily','Số tiền, một sự thật về món ăn','Câu hỏi bằng chữ ngay đầu video.'],
+['Vietnamobile','vietnamobile.life','Thử thách dùng hết dung lượng mạng','Biến tính năng khó thấy thành cuộc đua.'],
+['The Orbit','theorbit.sw','Phối đồ cho người lạ','Thay đổi nhìn thấy ngay trước mắt.'],
+['Dabaco','dabacooildaily','Nhờ người lạ nấu ăn','Sản phẩm là điều kiện của trò chơi.'],
+['CheeUa','uachee','Vào nhà người lạ nấu cơm','Chảo và tiền cùng trong khung. Kênh mới có 2 video nên chưa rút được quy luật.'],
+['Chi Lê','chileday09','Làm lén, sợ bị phát hiện','Giữ người không được biết ở phía sau. Kênh mới có 2 video nên chưa rút được quy luật.']
+];
 // Lộ trình học từng bước: xếp lại toàn bộ bài theo thứ tự nên học. Số bài = vị trí trong khóa (bắt đầu từ 1).
 const LT=[
 {n:'Hiểu marketing và chọn đúng sân',m:'Biết marketing của doanh nghiệp nhỏ khác gì doanh nghiệp lớn, nắm bản đồ 3C, ba tầng mục tiêu, rà chiến lược thương hiệu trước khi làm.',ra:'Một câu định vị Annaloop: dành cho ai, khác gì, vì sao tin.',
@@ -3534,7 +3699,7 @@ function hooks(){
 
 $('gloss').innerHTML=T.map(t=>`<div><dt>${t[0]}</dt><dd>${t[1]}</dd></div>`).join('');
 $('glSum').textContent='Từ điển '+T.length+' thuật ngữ';
-$('reset').addEventListener('click',()=>{const b=$('reset');if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='Bấm lần nữa để xóa hết';setTimeout(()=>{b.dataset.c='';b.textContent='Xóa tiến độ, học lại từ đầu'},3000);return}S={tr:'sme',cur:{},done:[],ans:{},notes:{},known:[],ci:0,stg:{},seen:{}};save();b.dataset.c='';b.textContent='Xóa tiến độ, học lại từ đầu';location.hash='sme-1';render();card();books()});
+$('reset').addEventListener('click',()=>{const b=$('reset');if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='Bấm lần nữa để xóa hết';setTimeout(()=>{b.dataset.c='';b.textContent='Xóa tiến độ, học lại từ đầu'},3000);return}S={tr:'sme',cur:{},done:[],ans:{},notes:{},known:[],ci:0,stg:{},seen:{},books:[],kho:[]};save();b.dataset.c='';b.textContent='Xóa tiến độ, học lại từ đầu';location.hash='sme-1';render();card();books();kho()});
 
 let quiet=false;
 const LTK=LT.map(b=>b.L.map(x=>x[0]+':'+(x[1]-1)));
@@ -3570,6 +3735,43 @@ function books(){
  $('bkList').querySelectorAll('[data-b]').forEach(bt=>bt.addEventListener('click',()=>{const t=B[+bt.dataset.b].t;S.books=S.books.includes(t)?S.books.filter(x=>x!==t):S.books.concat(t);save();books()}));
 }
 books();
+// Kho kiến thức: gom thẻ viết tay, video mẫu, kênh, mẫu điền, ý trong bài, thuật ngữ
+if(!Array.isArray(S.kho))S.kho=[];
+const fold=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
+const txt=s=>String(s).replace(/<[^>]*>/g,' ').replace(/&[a-z#0-9]+;/g,' ');
+const kUrl=(k,i)=>k==='buitoloan.fb'?(i?'https://www.facebook.com/reel/'+i:'https://www.facebook.com/buitoloan.hocnhaphangtrungquoc/reels/'):'https://www.tiktok.com/@'+k+(i?'/video/'+i:'');
+const kA=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
+const kName=k=>(KN.find(x=>x[1]===k)||[k])[0];
+const KI=[],kw=s=>' '+s.replace(/[^\p{L}\p{N}]+/gu,' ').trim()+' ';
+const kAdd=(g,t,sum,body,o)=>{const p=kw(txt(t).normalize('NFC').toLowerCase()),q=kw((p+' '+txt(sum)+' '+txt(body)).normalize('NFC').toLowerCase());KI.push(Object.assign({g,t,sum,body,id:g+'|'+t,p,q,pf:fold(p),qf:fold(q)},o))};
+KK.forEach(k=>kAdd(KG[k[0]],k[1],k[2],`<ul>${k[3].map(x=>`<li>${x}</li>`).join('')}</ul>${k[4]?`<p class="kx">${k[4]}</p>`:''}`,{l:k[5],cp:k[1]+'\n'+k[2]+'\n'+k[3].map(x=>'- '+x).join('\n')+(k[4]?'\n'+k[4]:'')}));
+KV.forEach(v=>kAdd('Video mẫu',v[5],`${kName(v[1])}, ${v[3]} view, ${v[4]} giây`,`<p><b>Công thức:</b> ${v[0]}</p><p><b>Điều nên học:</b> ${v[6]}</p><p>${kA(kUrl(v[1],v[2]),'Xem video gốc')}</p>`,{id:'v|'+v[2]}));
+KN.forEach(n=>kAdd('23 kênh',n[0],n[2],`<p><b>Chi tiết đáng học:</b> ${n[3]}</p><p>${kA(kUrl(n[1]),'Mở kênh')}</p>`));
+C.forEach(c=>c.L.forEach((l,i)=>{if(l.mau)kAdd('Mẫu điền',l.t,c.n,`<pre class="tpl">${esc(l.mau)}</pre>`,{l:[c.id,i+1],cp:l.mau,id:'m|'+c.id+(i+1)})}));
+C.forEach(c=>c.L.forEach((l,i)=>l.pts.forEach((p,j)=>kAdd('Ý trong bài học',p[0],'Từ bài: '+l.t,`<p>${p[1]}</p>`,{l:[c.id,i+1],id:'p|'+c.id+(i+1)+'-'+j}))));
+T.forEach(t=>kAdd('Thuật ngữ',t[0],t[1],''));
+const KC=[...KG,'Video mẫu','23 kênh','Mẫu điền','Ý trong bài học','Thuật ngữ'];
+let kf='',kn=12;
+function kho(){
+ const raw=kw($('kq').value.normalize('NFC').toLowerCase()).trim(),ws=raw.split(' ').filter(Boolean),acc=fold(raw)!==raw,P=acc?'p':'pf',Q=acc?'q':'qf';
+ const hit=KI.filter(x=>ws.every((w,i)=>x[Q].includes(' '+w+(i<ws.length-1?' ':''))));
+ const inF=x=>!kf||(kf==='luu'?S.kho.includes(x.id):x.g===kf);
+ let R=hit.filter(inF);
+ if(ws.length){const sc=x=>(x[P].includes(' '+raw+' ')?4:0)+(x[Q].includes(' '+raw+' ')?2:0)+(ws.every(w=>x[P].includes(' '+w+' '))?1:0);R=R.map((x,i)=>[sc(x),i,x]).sort((a,b)=>b[0]-a[0]||a[1]-b[1]).map(x=>x[2])}
+ const cnt=g=>hit.filter(x=>g==='luu'?S.kho.includes(x.id):x.g===g).length;
+ $('kF').innerHTML=[['','Tất cả',hit.length],['luu','Đã lưu',cnt('luu')],...KC.map(g=>[g,g,cnt(g)])].map(x=>`<button type="button" data-f="${x[0]}" aria-pressed="${kf===x[0]}">${x[1]} (${x[2]})</button>`).join('');
+ $('kCount').textContent=R.length?`Hiện ${Math.min(kn,R.length)} trên ${R.length} mục.`:kf==='luu'&&!ws.length?'Chưa lưu mục nào. Mở một mục và bấm Lưu.':'Không tìm thấy. Thử từ ngắn hơn hoặc chọn Tất cả.';
+ $('kList').innerHTML=R.slice(0,kn).map(x=>{const n=KI.indexOf(x),sv=S.kho.includes(x.id);
+  return `<details class="kc"><summary><span><em>${x.g}</em><b>${x.t}</b><small>${x.sum}</small></span></summary><div class="kb">${x.body}<div class="btns"><button class="b" type="button" data-s="${n}" aria-pressed="${sv}">${sv?'✓ Đã lưu':'Lưu'}</button>${x.cp?`<button class="b" type="button" data-c="${n}">Chép</button>`:''}${x.l?`<a class="b" href="#${x.l[0]}-${x.l[1]}">Học bài này</a>`:''}</div></div></details>`}).join('');
+ $('kMore').hidden=R.length<=kn;
+}
+$('kq').addEventListener('input',()=>{kn=12;kho()});
+$('kF').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;kf=b.dataset.f;kn=12;kho();const a=[...$('kF').children].find(x=>x.dataset.f===kf);if(a)a.focus({preventScroll:true})});
+$('kMore').addEventListener('click',()=>{kn+=24;const o=[...$('kList').children].map(d=>d.open);kho();[...$('kList').children].forEach((d,i)=>{if(o[i])d.open=true})});
+$('kList').addEventListener('click',async e=>{const s=e.target.closest('[data-s]'),c=e.target.closest('[data-c]');
+ if(s){const id=KI[+s.dataset.s].id,on=!S.kho.includes(id);S.kho=on?S.kho.concat(id):S.kho.filter(x=>x!==id);save();s.textContent=on?'✓ Đã lưu':'Lưu';s.setAttribute('aria-pressed',on);const b=[...$('kF').children].find(x=>x.dataset.f==='luu');if(b)b.textContent=`Đã lưu (${S.kho.length})`}
+ if(c){try{await navigator.clipboard.writeText(KI[+c.dataset.c].cp);c.textContent='Đã chép'}catch(x){c.textContent='Không chép được'}setTimeout(()=>c.textContent='Chép',1600)}});
+kho();
 window.addEventListener('hashchange',()=>{if(setCur()){render();if(!quiet)$('lesson').scrollIntoView({block:'start'})}quiet=false});
 $('subCount').textContent=C.length+' khóa, '+TOTAL+' bài, xếp thành lộ trình '+LT.length+' bước. Mỗi bài đi qua 3 bước: căn bản để hiểu khái niệm, nguyên lý để hiểu vì sao, thực hành với các bước làm và mẫu dùng ngay.';
 $('bkH').textContent='Đúc kết từ '+B.length+' cuốn sách';
