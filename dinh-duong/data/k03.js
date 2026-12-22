@@ -5,7 +5,7 @@ pts:[
 ['Thịt đỏ là gì','Thịt đỏ (red meat) là thịt cơ của động vật có vú: lợn, bò, trâu, dê, cừu, ngựa. Thịt lợn tuy màu nhạt hơn bò vẫn được xếp là thịt đỏ vì có myoglobin (sắc tố chứa sắt trong cơ). Thịt gia cầm và cá không thuộc nhóm này.'],
 ['Giá trị dinh dưỡng','Thịt nạc cho khoảng 19–21 g đạm trên 100 g, đạm có đủ axit amin thiết yếu. Thịt bò nạc có khoảng 3 mg sắt, 4–5 mg kẽm và khoảng 2 µg vitamin B12 trên 100 g. Phần mỡ khác nhau rất nhiều: thịt lợn nạc khoảng 7 g béo, ba chỉ khoảng 21 g béo trên 100 g.'],
 ['Sắt heme hấp thu tốt hơn','Khoảng 40% sắt trong thịt là sắt heme. Sắt heme được hấp thu khoảng 15–35%, trong khi sắt không heme (trong rau, đậu, ngũ cốc) chỉ khoảng 2–20% và bị ảnh hưởng mạnh bởi các chất trong bữa ăn. Thịt còn có "yếu tố thịt" giúp tăng hấp thu sắt không heme ăn cùng bữa.'],
-['Xếp loại của IARC năm 2015','Cơ quan Nghiên cứu Ung thư Quốc tế (IARC) xếp thịt chế biến sẵn (processed meat) vào nhóm 1: có đủ bằng chứng gây ung thư đại trực tràng ở người. Thịt đỏ chưa chế biến xếp nhóm 2A: có thể gây ung thư. Ước tính mỗi 50 g thịt chế biến ăn mỗi ngày làm nguy cơ ung thư đại trực tràng tăng khoảng 18%.'],
+['Xếp loại của IARC năm 2015','Cơ quan Nghiên cứu Ung thư Quốc tế (IARC) xếp thịt chế biến sẵn (processed meat) vào nhóm 1: có đủ bằng chứng gây ung thư đại trực tràng ở người. Thịt đỏ chưa chế biến xếp nhóm 2A: nhiều khả năng gây ung thư. Ước tính mỗi 50 g thịt chế biến ăn mỗi ngày làm nguy cơ ung thư đại trực tràng tăng khoảng 18%.'],
 ['Nhóm 1 không có nghĩa là độc như thuốc lá','Xếp nhóm của IARC nói về độ chắc chắn của bằng chứng, không nói về mức độ nguy hiểm. Thịt chế biến và thuốc lá cùng nhóm 1 nhưng thuốc lá làm tăng nguy cơ ung thư phổi lên nhiều lần, còn thịt chế biến chỉ tăng nguy cơ tương đối khoảng một phần năm. Giải thích điều này giúp người nghe không hoảng sợ mà vẫn chịu thay đổi.']
 ],
 tbl:['Thực phẩm (100 g ăn được)','Năng lượng (kcal)','Đạm (g)','Béo (g)','Ghi chú',[
@@ -45,7 +45,7 @@ lead:'Thịt gà, vịt, ngan là nguồn đạm tốt; điều làm khác biệ
 pts:[
 ['Đạm và năng lượng theo từng phần','Ức gà bỏ da khoảng 120 kcal, 22–23 g đạm và chỉ khoảng 2 g béo trên 100 g sống. Đùi gà bỏ da nhiều béo hơn một chút, khoảng 4 g. Khi để cả da, năng lượng tăng mạnh vì da gà có khoảng 30 g béo trên 100 g.'],
 ['Gà, vịt, ngan khác nhau','Thịt vịt cả da có khoảng 21–22 g béo trên 100 g, gần gấp đôi thịt gà ta cả da (khoảng 13 g). Thịt vịt, ngan bỏ da vẫn là đạm tốt, giàu sắt hơn gà vì cơ vịt sẫm màu hơn. Gà ta thịt chắc, ít mỡ hơn gà công nghiệp nuôi lâu ngày, nhưng giá trị đạm tương đương.'],
-['Chất béo của gia cầm','Mỡ gà, mỡ vịt có tỉ lệ béo không bão hòa đơn cao hơn mỡ bò, mỡ cừu, nhưng vẫn là mỡ động vật. Bỏ da là cách đơn giản nhất để giảm khoảng một nửa lượng béo của một bữa gà.'],
+['Chất béo của gia cầm','Mỡ gà, mỡ vịt có tỉ lệ béo không bão hòa đơn cao hơn mỡ bò, mỡ cừu, nhưng vẫn là mỡ động vật. Bỏ da là cách đơn giản nhất để giảm hơn một nửa lượng béo của một bữa gà.'],
 ['Vi chất nổi bật','Thịt gà giàu niacin (vitamin B3), vitamin B6, selen và phospho. Sắt và kẽm trong thịt gà thấp hơn thịt bò khoảng 2–4 lần, nên người thiếu máu không thể chỉ dựa vào ức gà.'],
 ['Nước hầm gà ít đạm hơn ta tưởng','Phần lớn đạm vẫn ở lại trong thịt. Nước dùng gà thông thường chỉ có khoảng 1–2 g đạm mỗi 100 ml. Người ốm chỉ uống nước hầm bỏ cái sẽ thiếu đạm.']
 ],
@@ -74,7 +74,7 @@ th:[
 ['Sơ chế an toàn trong bếp gia đình','Dùng thớt riêng cho thịt sống và đồ ăn chín; không rửa thịt gà; rửa tay bằng xà phòng sau khi chạm thịt sống; cất gà sống ở ngăn dưới tủ lạnh trong hộp kín để nước thịt không nhỏ xuống thực phẩm khác; dùng trong 1–2 ngày hoặc cấp đông.']
 ],
 q:[
-['Cách đơn giản nhất để giảm khoảng một nửa lượng béo của một suất gà là gì?',['Rửa thịt gà thật kỹ','Luộc lâu hơn','Bỏ da trước khi ăn','Chọn gà trống'],2,'Phần lớn chất béo của gia cầm nằm ở da và lớp mỡ dưới da. Rửa thịt không làm giảm béo mà còn lan vi khuẩn. Luộc lâu và chọn gà trống không thay đổi đáng kể lượng béo.'],
+['Cách đơn giản nhất để giảm hơn một nửa lượng béo của một suất gà là gì?',['Rửa thịt gà thật kỹ','Luộc lâu hơn','Bỏ da trước khi ăn','Chọn gà trống'],2,'Phần lớn chất béo của gia cầm nằm ở da và lớp mỡ dưới da. Rửa thịt không làm giảm béo mà còn lan vi khuẩn. Luộc lâu và chọn gà trống không thay đổi đáng kể lượng béo.'],
 ['Vì sao không khuyến khích rửa thịt gà sống dưới vòi nước?',['Làm mất vitamin','Làm nước bắn ra, lan Salmonella và Campylobacter quanh bếp','Làm thịt dai hơn','Làm thịt mất đạm'],1,'Rửa thịt không diệt được vi khuẩn mà còn phát tán chúng. Chỉ nấu chín đủ nhiệt mới an toàn. Lượng vitamin, đạm mất do rửa là không đáng kể, độ dai không liên quan.'],
 ['Một người ốm chỉ uống nước hầm gà, bỏ phần thịt. Nhận xét nào đúng?',['Đủ đạm vì đạm đã tan hết ra nước','Tốt hơn ăn thịt vì dễ hấp thu','Tương đương ăn thịt gà','Thiếu đạm vì nước dùng chỉ có khoảng 1–2 g đạm mỗi 100 ml'],3,'Đạm chủ yếu nằm trong thịt. Nước hầm không thể thay thịt. Nên xé nhỏ hoặc xay thịt cho vào cháo, súp để người bệnh có đủ đạm.']
 ],

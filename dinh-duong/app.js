@@ -36,7 +36,7 @@ function stats() {
 function courses() {
   const part = (p, label) => `<p class="part">${label}</p><div class="courses">` + C.filter(c => c.p === p).map(c => {
     const pct = Math.round(doneOf(c.id) / c.L.length * 100);
-    return `<button class="crs" type="button" data-c="${esc(c.id)}" aria-pressed="${S.cur.c === c.id}"><b>Khóa ${c.n}. ${esc(c.t)}</b><span>${c.L.length} bài · đã học ${doneOf(c.id)}</span><div class="bar"><i style="width:${pct}%"></i></div></button>`;
+    return `<button class="crs" type="button" data-c="${esc(c.id)}" aria-pressed="${S.cur.c === c.id}"><span class="ico">${icon(CIC[c.id], 40)}</span><b>Khóa ${c.n}. ${esc(c.t)}</b><span>${c.L.length} bài · đã học ${doneOf(c.id)}</span><div class="bar"><i style="width:${pct}%"></i></div></button>`;
   }).join('') + '</div>';
   $('courses').innerHTML = part('A', 'Phần A. Kiến thức thực phẩm') + part('B', 'Phần B. Áp dụng cho từng nhóm người');
 }
@@ -47,7 +47,11 @@ function toc() {
     `<button type="button" data-i="${i}" class="${isDone(c.id, i) ? 'd' : ''}" aria-current="${i === S.cur.i}"><span class="n">${isDone(c.id, i) ? '✓' : i + 1}</span><span>${esc(l.t)}</span></button>`).join('');
 }
 
-const pairs = (arr) => (arr || []).map(([h, b]) => `<div class="pt"><b>${esc(h)}</b><p>${esc(b)}</p></div>`).join('');
+// Hình của bài: o = phần (0 căn bản, 1 nguyên lý, 2 thực hành), p = đặt sau ý thứ mấy (bỏ trống = đầu phần)
+let figs = [];
+const figAt = p => figs.filter(f => (f.p || 0) === p).map(hinhHTML).join('');
+const pairs = (arr) => figAt(0) + (arr || []).map(([h, b], n) => `<div class="pt"><b>${esc(h)}</b><p>${esc(b)}</p></div>` + figAt(n + 1)).join('');
+const CIC = { k01: 'dia', k02: 'com', k03: 'ca', k04: 'dauphu', k05: 'rau', k06: 'dauan', k07: 'nuoc', k08: 'noi', k09: 'thuoc', k10: 'can', k11: 'bacsi', k12: 'giuong', k13: 'be', k14: 'cannang', k15: 'tim' };
 function table(t) {
   if (!t) return '';
   const head = t.slice(0, -1), rows = t[t.length - 1];
@@ -60,6 +64,7 @@ function lesson() {
   const c = C.find(x => x.id === S.cur.c), i = S.cur.i, l = c.L[i];
   const tabs = ['Căn bản', 'Nguyên lý', 'Thực hành', 'Kiểm tra'];
   let body = '';
+  figs = (HINH[c.id + '-' + i] || []).filter(f => (f.o || 0) === S.tab);
   if (S.tab === 0) body = pairs(l.pts) + table(l.tbl);
   if (S.tab === 1) body = pairs(l.nl) + (l.sai ? `<h3 style="margin-top:20px">Hiểu lầm hay gặp</h3><div class="sai">${l.sai.map(([a, b]) => `<div><p><s>${esc(a)}</s></p><p>${esc(b)}</p></div>`).join('')}</div>` : '');
   if (S.tab === 2) body = anBox(l.an) + pairs(l.th) + mauBox(l.mau) + `<div class="task"><b>Bài tập:</b> ${esc(l.task)}</div>`;

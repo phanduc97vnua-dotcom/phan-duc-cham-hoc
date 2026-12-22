@@ -136,6 +136,71 @@ footer{padding:28px max(5vw,16px);color:var(--mute);font-size:14px;border-top:1p
 @media(max-width:600px){.pt,.sai div,.meal,.mau dl{grid-template-columns:minmax(0,1fr)}.an{grid-template-columns:minmax(0,1fr)}.form,.out{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600;color:var(--mute)}.stack td:empty{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.hinh{margin:4px 0 22px;padding:18px;border-radius:18px;background:var(--soft);--g:light-dark(#d3ecd5,#1d4a25);--y:light-dark(#ffedb3,#4a3d12);--r:light-dark(#fbd6cf,#54261e);--b:light-dark(#d2e6f6,#1b3c56);--v:light-dark(#e8dbf2,#3d2b4f);--x:light-dark(#ffffff,#1d3022);--G:#3f9a45;--Y:#f0b429;--R:#d9482f;--B:#3d8bc7;--V:#8a5fb0;--X:#8fa6b5}
+.hinh h3{font-size:18px;margin-bottom:14px;line-height:1.3}
+.hinh figcaption{margin-top:14px;font-size:15px;color:var(--mute);max-width:75ch}
+.hinh ul,.hinh ol{list-style:none;margin:0;padding:0}
+.hinh h4,.hinh p{margin:0}
+.ic{display:block;flex:none}
+.ico{flex:none;display:grid;place-items:center;border-radius:14px;background:light-dark(#dfeede,#2a4532);padding:5px}
+.t-g{--c:var(--G);--k:var(--g)}.t-y{--c:var(--Y);--k:var(--y)}.t-r{--c:var(--R);--k:var(--r)}.t-b{--c:var(--B);--k:var(--b)}.t-v{--c:var(--V);--k:var(--v)}.t-x{--c:var(--X);--k:var(--x)}
+.s-g{stroke:var(--G)}.s-y{stroke:var(--Y)}.s-r{stroke:var(--R)}.s-b{stroke:var(--B)}.s-v{stroke:var(--V)}.s-x{stroke:var(--X)}
+.f-g{fill:#cfe9d0}.f-y{fill:#ffe9a8}.f-r{fill:#f8cfc6}.f-b{fill:#cfe4f5}.f-v{fill:#e6d8f1}.f-x{fill:#e6ece8}
+.h-cot{display:grid;gap:10px}
+.h-cot .ro{display:flex;gap:12px;align-items:center}
+.h-cot .nd{flex:1}
+.h-cot .hd{display:flex;justify-content:space-between;gap:12px;font-size:15px;line-height:1.35;margin-bottom:4px}
+.h-cot .hd b{text-align:right;font-variant-numeric:tabular-nums}
+.h-cot .tr{position:relative;height:16px;border-radius:8px;background:light-dark(#d9e6da,#0f1a12)}
+.h-cot .tr i{display:block;height:100%;border-radius:8px;background:var(--c)}
+.h-cot .tr u{position:absolute;top:-4px;bottom:-4px;width:3px;margin-left:-1.5px;background:var(--ink)}
+.h-cot .ng{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600}
+.h-cot .ng u{width:3px;height:18px;background:var(--ink);flex:none}
+.h-ss{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:10px}
+.h-ss>div{padding:14px;border-radius:14px;background:var(--k)}
+.h-ss .ico,.h-mon .ico{background:light-dark(#ffffffb0,#ffffff1f);width:max-content}
+.h-ss h4{font-size:16px;margin:10px 0 6px;line-height:1.3}
+.h-ss li{font-size:15px;line-height:1.45;padding:4px 0 4px 16px;position:relative}
+.h-ss li::before{content:"";position:absolute;left:0;top:.78em;width:7px;height:7px;border-radius:50%;background:var(--c)}
+.hinh .h-bc{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:22px;counter-reset:b}
+.h-bc li{position:relative;padding:14px;border-radius:14px;background:var(--x)}
+.h-bc li+li::before{content:"";position:absolute;left:-18px;top:40px;border:9px solid transparent;border-left:12px solid var(--G);border-right:0}
+.h-bc .ico{width:max-content;margin-bottom:10px}
+.h-bc b{display:block;line-height:1.3}
+.h-bc p{font-size:14.5px;line-height:1.45;margin-top:4px}
+.h-mon{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:10px}
+.h-mon>div{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:14px 10px;border-radius:14px;background:var(--k)}
+.h-mon b{line-height:1.3;font-size:15px;margin-top:4px}
+.h-mon strong{font-size:20px;font-weight:800;line-height:1.2}
+.h-mon span:not(.ico){font-size:14px;line-height:1.4}
+.h-ph{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:16px 28px;align-items:center}
+.h-ph .vg{position:relative;display:grid;place-items:center}
+.h-ph .vg>svg{width:100%;max-width:220px;display:block}
+.h-ph .vg .ico{position:absolute;background:none}
+.h-dia{grid-template-columns:minmax(0,280px) minmax(0,1fr)}
+.h-dia .vg>svg{max-width:280px}
+.h-ph li,.h-th li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:0 10px;padding:7px 0;line-height:1.4}
+.h-ph li i,.h-th li i{width:18px;height:18px;border-radius:5px;background:var(--c);margin-top:2px}
+.h-ph li span,.h-th li span{grid-column:2;font-size:15px}
+.h-th .tr{display:flex;gap:2px;height:26px;border-radius:13px;overflow:hidden}
+.h-th .tr i{background:var(--c)}
+.h-th .tk{position:relative;height:26px;font-size:14px;font-weight:800}
+.h-th .tk span{position:absolute;transform:translateX(-50%);top:3px}
+.hinh .h-th ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 20px}
+.h-tp{display:grid;gap:6px;justify-items:center}
+.h-tp>div{width:var(--w);display:flex;gap:12px;align-items:center;padding:10px 14px;border-radius:12px;background:var(--k)}
+.h-tp .ico,.h-tam li .ico{background:light-dark(#ffffffb0,#ffffff1f)}
+.h-tp b,.h-tam li b{display:block;line-height:1.3}
+.h-tp span:not(.ico),.h-tam li span:not(.ico){font-size:14.5px;line-height:1.4;display:block}
+.h-tam{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:18px;align-items:center}
+.h-tam .giua{display:grid;justify-items:center;text-align:center;gap:8px;font-size:17px;line-height:1.3}
+.hinh .h-tam ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.h-tam li{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:12px;background:var(--k);border-left:5px solid var(--c)}
+.h-ve{display:block;width:100%;max-width:620px;height:auto;margin:0 auto;font-family:'Be Vietnam Pro',system-ui,sans-serif}
+.crs{grid-template-columns:auto minmax(0,1fr);column-gap:12px;align-items:center}.crs .ico{grid-row:1/3}.crs .bar{grid-column:1/-1}
+@media(max-width:700px){.hinh{padding:14px;margin-inline:-6px}.h-ss{grid-template-columns:minmax(0,1fr)}.h-ss>div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 12px;align-items:center}.h-ss h4{margin:0}.h-ss ul{grid-column:1/-1;margin-top:8px}
+.hinh .h-bc{grid-template-columns:minmax(0,1fr);gap:20px}.h-bc li{display:flex;gap:12px;align-items:center}.h-bc .ico{margin:0}.h-bc li+li::before{left:36px;top:-16px;border:9px solid transparent;border-top:12px solid var(--G);border-bottom:0}
+.h-ph,.h-tam{grid-template-columns:minmax(0,1fr)}.h-ph .vg{justify-self:center;width:min(240px,100%)}.h-tp>div{width:max(var(--w),76%)}.h-mon{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .home{display:inline-block;color:var(--mute);text-decoration:none;font-size:14px;margin-bottom:10px;min-height:32px}
 .home:hover{color:var(--ink)}
 </style>
@@ -253,57 +318,74 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 </div></section>
 </main>
 <footer><div class="wrap">Nội dung do Claude soạn để tự học, dựa trên khuyến nghị của Viện Dinh dưỡng Quốc gia, Bộ Y tế, WHO và các hội chuyên ngành. Không thay cho tư vấn của bác sĩ. Số liệu thực phẩm là xấp xỉ.</div></footer>
-<script>var COURSES=[],MENUS=[],FOODS=[],DISHES=[],CARDS=[];</script>
-<script src="data/k01.js"></script>
-<script src="data/k01-b.js"></script>
-<script src="data/k02.js"></script>
-<script src="data/k02-b.js"></script>
-<script src="data/k03.js"></script>
-<script src="data/k03-b.js"></script>
-<script src="data/k03-c.js"></script>
-<script src="data/k04.js"></script>
-<script src="data/k04-b.js"></script>
-<script src="data/k05.js"></script>
-<script src="data/k05-b.js"></script>
-<script src="data/k06.js"></script>
-<script src="data/k06-b.js"></script>
-<script src="data/k07.js"></script>
-<script src="data/k08.js"></script>
-<script src="data/k08-b.js"></script>
-<script src="data/k09.js"></script>
-<script src="data/k10.js"></script>
-<script src="data/k11.js"></script>
-<script src="data/k11-b.js"></script>
-<script src="data/k11-c.js"></script>
-<script src="data/k12.js"></script>
-<script src="data/k12-b.js"></script>
-<script src="data/k13.js"></script>
-<script src="data/k13-b.js"></script>
-<script src="data/k14.js"></script>
-<script src="data/k14-b.js"></script>
-<script src="data/k15.js"></script>
-<script src="data/foods-b.js"></script>
-<script src="data/foods-c.js"></script>
-<script src="data/foods.js"></script>
-<script src="data/td-caotuoi.js"></script>
-<script src="data/td-daday.js"></script>
-<script src="data/td-dayth.js"></script>
-<script src="data/td-dtd.js"></script>
-<script src="data/td-gan.js"></script>
-<script src="data/td-giamcan.js"></script>
-<script src="data/td-gout.js"></script>
-<script src="data/td-khonuot.js"></script>
-<script src="data/td-mangthai.js"></script>
-<script src="data/td-momau.js"></script>
-<script src="data/td-omday.js"></script>
-<script src="data/td-saumo.js"></script>
-<script src="data/td-tangcan.js"></script>
-<script src="data/td-tha.js"></script>
-<script src="data/td-than.js"></script>
-<script src="data/td-tieuhoc.js"></script>
-<script src="data/td-tre13.js"></script>
-<script src="data/td-truongthanh.js"></script>
-<script src="app.js"></script>
+<script>var HINH={},COURSES=[],MENUS=[],FOODS=[],DISHES=[],CARDS=[];</script>
+<script src="data/k01.js?v=34a2fc58"></script>
+<script src="data/k01-b.js?v=5f2649f7"></script>
+<script src="data/k02.js?v=7421bb61"></script>
+<script src="data/k02-b.js?v=89100c6b"></script>
+<script src="data/k03.js?v=8b030050"></script>
+<script src="data/k03-b.js?v=a818a6c7"></script>
+<script src="data/k03-c.js?v=c34f85e1"></script>
+<script src="data/k04.js?v=38e3c207"></script>
+<script src="data/k04-b.js?v=3cbc5067"></script>
+<script src="data/k05.js?v=e6f5be59"></script>
+<script src="data/k05-b.js?v=f81db14d"></script>
+<script src="data/k06.js?v=82486248"></script>
+<script src="data/k06-b.js?v=3e99fa30"></script>
+<script src="data/k07.js?v=cc435d0e"></script>
+<script src="data/k08.js?v=a41eb5de"></script>
+<script src="data/k08-b.js?v=5e49fed8"></script>
+<script src="data/k09.js?v=775f988a"></script>
+<script src="data/k10.js?v=f4c5b625"></script>
+<script src="data/k11.js?v=bf7f1186"></script>
+<script src="data/k11-b.js?v=869810f8"></script>
+<script src="data/k11-c.js?v=4cafe6cf"></script>
+<script src="data/k12.js?v=e0653870"></script>
+<script src="data/k12-b.js?v=fa44bec8"></script>
+<script src="data/k13.js?v=2bebc7ab"></script>
+<script src="data/k13-b.js?v=ace4f7ec"></script>
+<script src="data/k14.js?v=9be486fd"></script>
+<script src="data/k14-b.js?v=f862fe40"></script>
+<script src="data/k15.js?v=c6ddd6fa"></script>
+<script src="data/foods-b.js?v=6280d0c2"></script>
+<script src="data/foods-c.js?v=b7dad783"></script>
+<script src="data/foods.js?v=c71bfb81"></script>
+<script src="data/hinh-k01.js?v=870c7d57"></script>
+<script src="data/hinh-k02.js?v=a93f21e9"></script>
+<script src="data/hinh-k03.js?v=2dfdb4df"></script>
+<script src="data/hinh-k04.js?v=a14a1e31"></script>
+<script src="data/hinh-k05.js?v=905f513c"></script>
+<script src="data/hinh-k06.js?v=0d93c0a0"></script>
+<script src="data/hinh-k07.js?v=40f2e9ee"></script>
+<script src="data/hinh-k08.js?v=362f15b4"></script>
+<script src="data/hinh-k09.js?v=f3b1be0c"></script>
+<script src="data/hinh-k10.js?v=67528cd1"></script>
+<script src="data/hinh-k11.js?v=83565e45"></script>
+<script src="data/hinh-k12.js?v=f33263c1"></script>
+<script src="data/hinh-k13.js?v=0d95b807"></script>
+<script src="data/hinh-k14.js?v=fdf5e734"></script>
+<script src="data/hinh-k15.js?v=445c8048"></script>
+<script src="data/td-caotuoi.js?v=2f468627"></script>
+<script src="data/td-daday.js?v=d740a793"></script>
+<script src="data/td-dayth.js?v=37d881db"></script>
+<script src="data/td-dtd.js?v=cef5f0fe"></script>
+<script src="data/td-gan.js?v=ac8888d3"></script>
+<script src="data/td-giamcan.js?v=12129955"></script>
+<script src="data/td-gout.js?v=fbaf703e"></script>
+<script src="data/td-khonuot.js?v=5dc44e95"></script>
+<script src="data/td-mangthai.js?v=430486f6"></script>
+<script src="data/td-momau.js?v=c539d63c"></script>
+<script src="data/td-omday.js?v=6e0b40ea"></script>
+<script src="data/td-saumo.js?v=bb025a1e"></script>
+<script src="data/td-tangcan.js?v=1c427536"></script>
+<script src="data/td-tha.js?v=d8976df8"></script>
+<script src="data/td-than.js?v=f4788d71"></script>
+<script src="data/td-tieuhoc.js?v=91f250e2"></script>
+<script src="data/td-tre13.js?v=d6cd9590"></script>
+<script src="data/td-truongthanh.js?v=c71212d2"></script>
+<script src="icon.js?v=96196072"></script>
+<script src="hinh.js?v=5cc2aaed"></script>
+<script src="app.js?v=7901fb86"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>

@@ -43,7 +43,7 @@ src:'EFSA (2012) Scientific Opinion on EPA, DHA, DPA; FDA/EPA Hoa Kỳ (2021) Ad
 {t:'Trứng: cholesterol trong ăn uống, cập nhật mới',
 lead:'Trứng là thực phẩm rẻ, giàu đạm chất lượng cao, choline, lutein và nhiều vitamin. Quan điểm về cholesterol trong trứng đã thay đổi: với phần lớn người khỏe mạnh, 1 quả trứng mỗi ngày phù hợp với chế độ ăn tốt cho tim.',
 pts:[
-['Thành phần một quả trứng gà','Một quả trứng gà cỡ vừa (khoảng 50 g ăn được) cho khoảng 80 kcal, 6–7 g đạm, 5–6 g béo. Lòng trắng chủ yếu là đạm và nước, khoảng 3,5 g đạm và 17 kcal. Lòng đỏ chứa toàn bộ chất béo, cholesterol, vitamin A, D, B12, choline, lutein và zeaxanthin.'],
+['Thành phần một quả trứng gà','Một quả trứng gà cỡ vừa (khoảng 50 g ăn được) cho khoảng 80 kcal, 6–7,5 g đạm, 5–6 g béo. Lòng trắng chủ yếu là đạm và nước, khoảng 3,5 g đạm và 17 kcal. Lòng đỏ chứa toàn bộ chất béo, cholesterol, vitamin A, D, B12, choline, lutein và zeaxanthin.'],
 ['Cholesterol trong trứng','Một lòng đỏ trứng gà cỡ lớn có khoảng 185–200 mg cholesterol. Trước đây nhiều hướng dẫn giới hạn 300 mg cholesterol/ngày, nghĩa là gần như hết hạn mức chỉ với 1–2 quả trứng.'],
 ['Cập nhật của các hướng dẫn','Hướng dẫn ăn uống cho người Mỹ 2015–2020 đã bỏ con số giới hạn 300 mg/ngày, nhưng vẫn khuyên ăn cholesterol ở mức thấp trong chế độ ăn lành mạnh. Tư vấn khoa học của Hội Tim mạch Hoa Kỳ (AHA, 2019) cho rằng người khỏe mạnh có thể ăn tới 1 quả trứng nguyên mỗi ngày; người cao tuổi có lipid máu bình thường có thể tới 2 quả mỗi ngày.'],
 ['Choline, lutein cho não và mắt','Một quả trứng có khoảng 140–150 mg choline, nguồn choline lớn trong khẩu phần, quan trọng cho phát triển não thai nhi. Lutein và zeaxanthin trong lòng đỏ tích tụ ở điểm vàng võng mạc và được hấp thu tốt nhờ chất béo đi kèm.'],

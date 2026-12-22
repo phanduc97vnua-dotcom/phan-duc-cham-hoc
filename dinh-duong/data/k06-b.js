@@ -54,7 +54,7 @@ tbl:['Gia vị, thực phẩm','Natri ước tính','Tương đương muối','G
 ['Nước mắm, 1 thìa canh (15 ml)','khoảng 1.200–1.400 mg','khoảng 3–3,5 g','Thay đổi theo nhãn hiệu'],
 ['Nước tương, 1 thìa canh','khoảng 900 mg','khoảng 2,3 g','Loại giảm muối có thể thấp hơn khoảng 40%'],
 ['Bột ngọt, 1 thìa cà phê (khoảng 3 g)','khoảng 370 mg','khoảng 0,9 g','Ít natri hơn muối khoảng 3 lần cùng khối lượng'],
-['Nước mắm pha chấm (1 mắm : 3–4 nước, chanh, đường)','khoảng 300–400 mg mỗi thìa canh','khoảng 1 g','Pha loãng giảm natri mỗi lần chấm'],
+['Nước mắm pha chấm (1 mắm : 3–4 nước, chanh, đường)','khoảng 250–350 mg mỗi thìa canh','khoảng 0,6–0,9 g','Pha loãng giảm natri mỗi lần chấm'],
 ['Muối iốt pha kali (75% NaCl, 25% KCl), 5 g','khoảng 1.500 mg','khoảng 3,75 g','Không dùng cho người bệnh thận, kali máu cao']
 ]],
 nl:[
