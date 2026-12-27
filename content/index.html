@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Học Marketing &amp; Content</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
@@ -195,36 +195,114 @@ input[type=search]{width:100%;font:inherit;font-size:17px;color:var(--ink);backg
 .kb a.b{display:inline-flex;align-items:center;font-weight:600;font-size:15px;min-height:44px;padding:8px 16px;border-radius:999px;background:var(--mag);color:#fff;text-decoration:none}
 #kMore[hidden]{display:none}
 @media(max-width:760px){#kList{grid-template-columns:minmax(0,1fr)}#kF{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}#kF button{flex:none}}
+
+/* Bố cục chia mục (27/12/2026): 5 mục, điện thoại có thanh dưới, máy tính có thanh trên */
+[hidden]{display:none!important}
+.top{padding-block:12px}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 24px}
+.bar .home{margin:0;display:inline-flex;align-items:center;min-height:36px;order:2}
+.bar h1{font-size:22px;line-height:1.2}
+.bar h1 a{color:inherit;text-decoration:none}
+nav.tabs{position:sticky;top:0;z-index:5;margin:0;gap:4px;justify-content:center;flex-wrap:nowrap;padding:6px max(5vw,16px);background:var(--sea);border-bottom:1px solid var(--line)}
+nav.tabs a{background:transparent;padding:8px 16px;font-size:16px}
+nav.tabs a[aria-current]{background:var(--ink);color:var(--bg)}
+html{scroll-padding-top:72px}
+main>.band{padding-block:clamp(20px,2.6vw,36px)}
+.h2s{font-size:24px;margin:26px 0 0}
+.nextstep{background:var(--sand);border:0;padding:16px 18px;margin:18px 0 0}
+.stats .stat b{font-size:24px}
+#ltList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px;align-items:start;margin-top:14px}
+.ltb{margin:0;padding:4px 14px}
+.ltb[open]{grid-column:1/-1;padding-bottom:12px}
+.ltb.now{border-color:var(--mag)}
+.ltb summary{align-items:center;font-size:16px;line-height:1.35}
+.tracks{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:14px}
+.trk{background:var(--panel);border-color:var(--line);min-height:0;padding:10px 14px}
+.trk i{margin-top:6px}
+.goon{display:block;margin-top:14px;padding:12px 16px;border-radius:12px;background:var(--sand);color:var(--ink);text-decoration:none}
+.goon span{display:block;font-size:14px;color:var(--mute)}
+.goon b{line-height:1.35}
+.goon b::after{content:" →";color:var(--mag)}
+.ds{margin:0 0 18px;border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:0 14px}
+.ds[open]{padding-bottom:14px}
+.dsc{max-height:min(60vh,460px);overflow:auto;border-radius:10px}
+.dsc .fig{margin:0}
+.asn{display:none}
+.bks{margin-top:14px;border-top:1px solid var(--line)}
+.bks>summary.bkh{margin:0;min-height:52px;font-size:18px;justify-content:space-between}
+.bkg{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px;margin:0 0 14px;align-items:start}
+details.bk{display:block;margin:0;padding:0 14px;border-radius:12px}
+details.bk[open]{grid-column:1/-1;padding-bottom:14px}
+details.bk>summary{color:var(--ink);padding:9px 0;font-weight:400;min-height:52px}
+.bk summary b{display:block;line-height:1.3}
+.bk summary small{display:block;font-size:14px;color:var(--mute);line-height:1.4}
+.bk .tag{margin:0 0 4px}
+.bk .idea,.bk ol,.bk .ap{max-width:75ch}
+.bk h3{margin-top:14px;font-size:16px}
+.bk .foot{margin:0}
+summary:focus-visible,nav.tabs a:focus-visible,.goon:focus-visible{outline:2px solid var(--mag);outline-offset:2px;border-radius:10px}
+details.bk>summary,.ds>summary{justify-content:space-between;gap:12px}
+.ltb>summary::after,.bks>summary::after,details.bk>summary::after,.ds>summary::after{content:"";flex:none;width:9px;height:9px;margin:0 4px;border-right:2px solid var(--brown);border-bottom:2px solid var(--brown);transform:rotate(45deg) translate(-2px,-2px)}
+.ltb[open]>summary::after,.bks[open]>summary::after,details.bk[open]>summary::after,.ds[open]>summary::after{transform:rotate(225deg) translate(-2px,-2px)}
+.ltb>summary b,.bks>summary{flex:1}
+.bks>summary span{margin:0 12px 0 auto}
+summary::-webkit-details-marker{display:none}
+@media(max-width:900px){
+ .tracks{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #ltList,.bkg{grid-template-columns:minmax(0,1fr)}
+ aside.s0 .panel,aside.s1 .panel{display:none}
+ aside.s0 .asn,aside.s1 .asn{display:block;margin:0}
+ aside.s0,aside.s1{margin-top:-16px}
+}
+@media(max-width:640px){
+ body{padding-bottom:calc(60px + env(safe-area-inset-bottom))}
+ html{scroll-padding-top:12px;scroll-padding-bottom:72px}
+ nav.tabs{position:fixed;inset:auto 0 0;gap:2px;padding:6px 6px calc(6px + env(safe-area-inset-bottom));border:0;border-top:1px solid var(--line);background:var(--bg)}
+ nav.tabs a{flex:1 1 0;justify-content:center;padding:6px 2px;font-size:14px;min-height:46px;border-radius:10px;white-space:nowrap}
+ .top{padding-block:8px}
+ .bar h1{font-size:19px;width:100%}
+ .bar .home{order:0;min-height:30px;font-size:13px}
+ .stats{justify-content:space-between;gap:8px}
+ .stat b,.stats .stat b{font-size:20px}
+ .stat span{font-size:13px}
+ .tracks{gap:6px}
+ .trk{padding:8px 10px}
+ .trk b{font-size:15px}
+ #bkF{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}#bkF button{flex:none}
+}
 </style>
 </head>
-<body>
+<body data-view="lo-trinh">
 <header class="band top">
- <div class="wrap">
-  <div class="head">
-   <div>
-    <a class="home" href="../">← Phan Đức 💖 Phan Huyền</a>
-    <h1>Học marketing và content</h1>
-    <p class="sub" id="subCount">Nhiều khóa, nhiều bài. Mỗi bài đi qua 3 bước: căn bản để hiểu khái niệm, nguyên lý để hiểu vì sao, thực hành với các bước làm và mẫu dùng ngay.</p>
-   </div>
-   <div class="stats" id="stats"></div>
-  </div>
-  <div class="nextstep" id="nextStep"></div>
-  <div class="tracks" id="tracks" role="tablist" aria-label="Chọn khóa học"></div>
-  <div class="fig" id="mapbox" aria-label="Bản đồ lộ trình của khóa đang chọn"><svg id="map"></svg></div>
-  <nav aria-label="Mục"><a href="#kho-kien-thuc">Kho kiến thức</a><a href="#lo-trinh">Lộ trình từng bước</a><a href="#lesson" id="navLesson">Bài đang học</a><a href="#the-on">Thẻ ôn thuật ngữ</a><a href="#xuong-hook">Xưởng viết hook</a><a href="#tu-dien">Từ điển</a><a href="#tu-sach">Tủ sách</a></nav>
+ <div class="wrap bar">
+  <a class="home" href="../">← Phan Đức 💖 Phan Huyền</a>
+  <h1><a href="#lo-trinh">Học marketing và content</a></h1>
  </div>
 </header>
+<nav class="tabs" id="tabs" aria-label="Các mục chính"><a href="#lo-trinh">Lộ trình</a><a href="#khoa-hoc">Khóa học</a><a href="#kho-kien-thuc">Tra cứu</a><a href="#tu-sach">Tủ sách</a><a href="#on-tap">Ôn tập</a></nav>
 
 <main>
-<section class="band"><div class="wrap lesson" id="lesson"></div></section>
-
-<section class="band" id="lo-trinh"><div class="wrap">
- <h2>Lộ trình học từng bước</h2>
- <p class="sub">Toàn bộ bài trong các khóa được xếp lại thành các bước, học theo thứ tự từ trên xuống. Mỗi bước có mục tiêu và một thứ bạn làm ra được. Bài đã xong có dấu ✓; tiến độ vẫn tính chung với từng khóa.</p>
+<section class="band" data-v="lo-trinh"><div class="wrap">
+ <div class="stats" id="stats"></div>
+ <div class="nextstep" id="nextStep"></div>
+ <h2 class="h2s">Lộ trình từng bước</h2>
+ <p class="sub" id="subCount"></p>
  <div id="ltList"></div>
 </div></section>
 
-<section class="band" id="kho-kien-thuc"><div class="wrap">
+<section class="band" data-v="khoa-hoc" hidden><div class="wrap">
+ <h2>Khóa học</h2>
+ <p class="sub">Chọn khóa để mở bài đang học dở và danh sách bài.</p>
+ <a class="goon" href="#lesson" id="navLesson">Bài đang học</a>
+ <div class="tracks" id="tracks" role="group" aria-label="Chọn khóa học"></div>
+</div></section>
+
+<section class="band" data-v="bai" hidden><div class="wrap">
+ <details class="ds" id="dsBai"><summary id="dsSum">Danh sách bài</summary><div class="dsc"><div class="fig" id="mapbox"><svg id="map"></svg></div></div></details>
+ <div class="lesson" id="lesson"></div>
+</div></section>
+
+<section class="band" data-v="kho-kien-thuc" hidden><div class="wrap">
  <h2>Kho kiến thức</h2>
  <p class="sub">Tra nhanh khi đang viết bài hoặc sắp quay. Gõ điều bạn cần, có dấu hay không dấu đều được.</p>
  <label for="kq">Tìm trong kho</label>
@@ -234,9 +312,11 @@ input[type=search]{width:100%;font:inherit;font-size:17px;color:var(--ink);backg
  <div id="kList"></div>
  <div class="btns"><button class="b" id="kMore" type="button">Xem thêm</button></div>
  <p class="note">Số view của video mẫu xem ngày 22/12/2026. Cách giải thích vì sao video hiệu quả là nhận định, không phải kết luận chắc chắn.</p>
+ <details id="tu-dien"><summary id="glSum">Từ điển thuật ngữ</summary><dl class="gl" id="gloss"></dl></details>
 </div></section>
 
-<section class="band tools"><div class="wrap">
+<section class="band" data-v="on-tap" hidden><div class="wrap">
+ <h2>Ôn tập</h2>
  <div class="tgrid">
   <div class="panel" id="the-on">
    <h3>Thẻ ôn thuật ngữ</h3>
@@ -260,19 +340,18 @@ input[type=search]{width:100%;font:inherit;font-size:17px;color:var(--ink);backg
    <ul class="hooks" id="hooks"></ul>
   </div>
  </div>
- <details id="tu-dien"><summary id="glSum">Từ điển thuật ngữ</summary><dl class="gl" id="gloss"></dl></details>
 </div></section>
 
-<section class="band" id="tu-sach"><div class="wrap">
+<section class="band" data-v="tu-sach" hidden><div class="wrap">
  <h2 id="bkH">Đúc kết từ các cuốn sách</h2>
- <p class="sub">Các cuốn sách marketing, content và storytelling được giới làm nghề công nhận rộng rãi, chia theo nhóm và xếp theo 3 chặng đọc. Mỗi cuốn có ý chính, 4 điều đúc kết, một việc áp dụng ngay và khóa học nên đọc kèm.</p>
+ <p class="sub">Bấm vào tên sách để xem ý chính, phần đúc kết và bài nên đọc kèm.</p>
  <p class="bkc" id="bkCount"></p>
  <div class="chips" id="bkF" role="group" aria-label="Lọc sách"></div>
  <div id="bkList"></div>
  <p class="note">Phần đúc kết do Claude tóm tắt để bạn nắm ý trước khi đọc, không thay cho sách gốc. Tên tiếng Việt là tạm dịch; bản dịch đã xuất bản (nếu có) có thể mang tên khác.</p>
 </div></section>
 </main>
-<footer class="band"><div class="wrap">Tiến độ, đáp án và bài tập được lưu trong trình duyệt này. <button class="b" id="reset" type="button">Xóa tiến độ, học lại từ đầu</button></div></footer>
+<footer class="band" data-v="lo-trinh"><div class="wrap">Tiến độ, đáp án và bài tập được lưu trong trình duyệt này. <button class="b" id="reset" type="button">Xóa tiến độ, học lại từ đầu</button></div></footer>
 
 <script>
 {
@@ -5990,11 +6069,11 @@ function stats(){
  $('stats').innerHTML=[[S.done.length+'/'+TOTAL,'bài đã xong'],[ok+'/'+tot,'câu trả lời đúng'],[S.known.length+'/'+T.length,'thuật ngữ đã nhớ']].map(x=>`<div class="stat"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
  $('tracks').innerHTML=C.map(c=>{const d=doneIn(c);return `<button class="trk" role="tab" type="button" data-id="${c.id}" aria-selected="${c.id===S.tr}"><b>${c.n}</b><span>${d}/${c.L.length} bài xong</span><i><u style="width:${d/c.L.length*100}%"></u></i></button>`}).join('');
 }
-$('tracks').addEventListener('click',e=>{const b=e.target.closest('.trk');if(!b)return;const c=C.find(x=>x.id===b.dataset.id);quiet=true;location.hash=c.id+'-'+(curOf(c)+1)});
+$('tracks').addEventListener('click',e=>{const b=e.target.closest('.trk');if(!b)return;const c=C.find(x=>x.id===b.dataset.id);moDs=true;const h='#'+c.id+'-'+(curOf(c)+1);if(location.hash===h)route();else location.hash=h});
 
 const box=$('mapbox'),svg=$('map');
 function drawMap(){
- const c=course(),L=c.L,N=L.length,cur=curOf(c),W=box.clientWidth,v=W<640||(W-120)/(N-1)<76,P=[],zones=[];
+ const c=course(),L=c.L,N=L.length,cur=curOf(c),W=box.clientWidth;if(!W)return;const v=W<640||(W-120)/(N-1)<76,P=[],zones=[];
  let H;
  if(v){
   let y=10;
@@ -6057,13 +6136,14 @@ function lesson(){
  if(st===2)body=`<p class="note">Làm theo từng bước, có ví dụ và mẫu để dùng ngay.</p><h3>Các bước làm</h3><ol class="steps">${(l.th||[]).map(s=>`<li><b>${s[0]}</b><span>${s[1]}</span></li>`).join('')}</ol><div class="ex"><b>Ví dụ mẫu</b>${l.ex}</div>${tool}${l.mau?`<div class="tplbox"><div class="tplhead"><h3>Mẫu dùng ngay</h3><button class="b" id="tCopy" type="button">Chép mẫu</button></div><pre class="tpl">${esc(l.mau)}</pre></div>`:''}<p class="lead" style="margin-top:22px"><b>Bài tập:</b> ${l.task}</p>`;
  const nav=st<2?`<button class="b p" id="stNext" type="button">Tiếp: ${STG[st+1]}</button>`:'';
  $('lesson').innerHTML=`<article>
-  <p class="kicker">${c.n}, bài ${i+1} trên ${N}, chặng ${c.Z[l.z]}${stepOf(K)>=0?`. <a href="#lo-trinh">Bước ${stepOf(K)+1} trong lộ trình</a>`:''}</p><h2>${l.t}</h2><p class="lead">${l.lead}</p>${l.bk?`<p class="bkline">${c.bl||'Sách'}: ${l.bk}</p>${l.nt?`<p class="note">${l.nt}</p>`:''}`:''}
+  <p class="kicker">${c.n}, bài ${i+1} trên ${N}, chặng ${c.Z[l.z]}${stepOf(K)>=0?`. <a href="#buoc-${stepOf(K)+1}">Bước ${stepOf(K)+1} trong lộ trình</a>`:''}</p><h2>${l.t}</h2><p class="lead">${l.lead}</p>${l.bk?`<p class="bkline">${c.bl||'Sách'}: ${l.bk}</p>${l.nt?`<p class="note">${l.nt}</p>`:''}`:''}
   <div class="stg" role="tablist" aria-label="Các bước học">${STG.map((s,k)=>`<button type="button" role="tab" data-s="${k}" aria-selected="${k===st}">${seen.includes(k)?'✓ ':''}${k+1}. ${s}</button>`).join('')}</div>
   ${body}
-  ${c.id==='sach-growth'&&DK[l.z]?`<details class="dk" ${i===N-1||c.L[i+1].z!==l.z?'open':''}><summary>Đúc kết cả cuốn: ${DK[l.z].n}</summary>${dkHtml(DK[l.z])}</details>`:''}
+  ${c.id==='sach-growth'&&DK[l.z]?`<details class="dk" ${st===2&&(i===N-1||c.L[i+1].z!==l.z)?'open':''}><summary>Đúc kết cả cuốn: ${DK[l.z].n}</summary>${dkHtml(DK[l.z])}</details>`:''}
   <div class="btns">${st?`<button class="b" id="stPrev" type="button">Quay lại: ${STG[st-1]}</button>`:''}${nav}</div>
  </article>
- <aside>
+ <aside class="s${st}">
+  <p class="note asn">Ba câu kiểm tra và bài tập nằm ở phần 3, Thực hành.</p>
   <div class="panel"><h3>Kiểm tra nhanh</h3>${qs}<div class="btns"><button class="b" id="qReset" type="button">Làm lại 3 câu</button></div></div>
   <div class="panel"><h3>Bài tập làm ngay</h3><p style="margin:0">${l.task}</p><label for="note">Câu trả lời của bạn</label><textarea id="note" placeholder="Viết ở đây, tự động lưu"></textarea>${l.hook?'<p class="note"><a href="#xuong-hook">Mở Xưởng viết hook</a></p>':''}</div>
   <div class="btns"><button class="b" id="prev" type="button" ${i?'':'disabled'}>Bài trước</button><button class="b ${dn?'':'p'}" id="mark" type="button">${dn?'Đã học xong, bỏ đánh dấu':'Đánh dấu đã học xong'}</button><button class="b ${dn?'p':''}" id="next" type="button">${i<N-1?'Bài sau':'Sang khóa tiếp'}</button></div>
@@ -6112,7 +6192,7 @@ function lesson(){
  if(l.story&&st===2){const txt=()=>{const g=id=>$(id).value.trim()||'…';return `${g('sN')} muốn ${g('sW')}.\n\nNhưng ${g('sO')}.\n\nBước ngoặt đến khi ${g('sT')}.\n\n${cap(g('sR'))}.\n\n${g('sC')}`};
   const up=()=>{$('sOut').textContent=txt()};['sN','sW','sO','sT','sR','sC'].forEach(id=>$(id).addEventListener('input',up));up();
   $('sCopy').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(txt());b.textContent='Đã chép'}catch(x){b.textContent='Không chép được'}setTimeout(()=>b.textContent='Chép bản nháp',1600)})}
- $('navLesson').href='#'+c.id+'-'+(i+1);$('navLesson').textContent='Bài đang học: '+c.n+', bài '+(i+1);
+ $('navLesson').href='#'+c.id+'-'+(i+1);$('navLesson').innerHTML=`<span>Đang học dở: ${c.n}, bài ${i+1}</span><b>${l.t}</b>`;$('dsSum').textContent=`Danh sách ${N} bài của khóa: ${c.n}`;
 }
 
 function card(){
@@ -6140,15 +6220,16 @@ $('gloss').innerHTML=T.map(t=>`<div><dt>${t[0]}</dt><dd>${t[1]}</dd></div>`).joi
 $('glSum').textContent='Từ điển '+T.length+' thuật ngữ';
 $('reset').addEventListener('click',()=>{const b=$('reset');if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='Bấm lần nữa để xóa hết';setTimeout(()=>{b.dataset.c='';b.textContent='Xóa tiến độ, học lại từ đầu'},3000);return}S={tr:'sme',cur:{},done:[],ans:{},notes:{},known:[],ci:0,stg:{},seen:{},books:[],kho:[]};save();b.dataset.c='';b.textContent='Xóa tiến độ, học lại từ đầu';location.hash='sme-1';render();card();books();kho()});
 
-let quiet=false;
+const ltMo=new Set();let moDs=false;
+$('ltList').addEventListener('toggle',e=>{const n=+e.target.dataset.b;if(n)ltMo[e.target.open?'add':'delete'](n)},true);
 const LTK=LT.map(b=>b.L.map(x=>x[0]+':'+(x[1]-1)));
 const stepOf=K=>LTK.findIndex(a=>a.includes(K));
 const lname=x=>{const c=C.find(y=>y.id===x[0]);return c&&c.L[x[1]-1]};
 function roadmap(){
  const nx=LT.flatMap((b,k)=>b.L.map(x=>[k,x])).find(([k,x])=>!S.done.includes(x[0]+':'+(x[1]-1)));
- $('nextStep').innerHTML=nx?`<span>Lộ trình: bước ${nx[0]+1} trên ${LT.length}, ${LT[nx[0]].n}</span><a class="b p" href="#${nx[1][0]}-${nx[1][1]}">Học bài tiếp theo: ${lname(nx[1]).t}</a><a href="#lo-trinh">Xem cả lộ trình</a>`:'<span>Bạn đã đi hết lộ trình.</span>';
+ $('nextStep').innerHTML=nx?`<span>Lộ trình: bước ${nx[0]+1} trên ${LT.length}, ${LT[nx[0]].n}</span><a class="b p" href="#${nx[1][0]}-${nx[1][1]}">Học bài tiếp theo: ${lname(nx[1]).t}</a>`:'<span>Bạn đã đi hết lộ trình.</span>';
  $('ltList').innerHTML=LT.map((b,k)=>{const d=b.L.filter(x=>S.done.includes(x[0]+':'+(x[1]-1))).length;
-  return `<details class="ltb" ${nx&&nx[0]===k?'open':''}><summary><b>Bước ${k+1}. ${b.n}</b><span>${d}/${b.L.length} bài</span></summary><p><b>Mục tiêu:</b> ${b.m}</p><p><b>Làm ra được:</b> ${b.ra}</p><ol>${b.L.map(x=>{const l=lname(x),c=C.find(y=>y.id===x[0]),ok=S.done.includes(x[0]+':'+(x[1]-1));return `<li class="${ok?'ok':''}"><a href="#${x[0]}-${x[1]}">${ok?'✓ ':''}${l.t}</a> <span>${c.n}, bài ${x[1]}</span></li>`}).join('')}</ol></details>`}).join('');
+  return `<details class="ltb${nx&&nx[0]===k?' now':''}" data-b="${k+1}" ${ltMo.has(k+1)?'open':''}><summary><b>Bước ${k+1}. ${b.n}</b><span>${d}/${b.L.length} bài</span></summary><p><b>Mục tiêu:</b> ${b.m}</p><p><b>Làm ra được:</b> ${b.ra}</p><ol>${b.L.map(x=>{const l=lname(x),c=C.find(y=>y.id===x[0]),ok=S.done.includes(x[0]+':'+(x[1]-1));return `<li class="${ok?'ok':''}"><a href="#${x[0]}-${x[1]}">${ok?'✓ ':''}${l.t}</a> <span>${c.n}, bài ${x[1]}</span></li>`}).join('')}</ol></details>`}).join('');
 }
 function render(){stats();drawMap();lesson();roadmap()}
 function setCur(){
@@ -6158,7 +6239,8 @@ function setCur(){
  save();return true;
 }
 if(!Array.isArray(S.books))S.books=[];
-let bf='all';
+let bf='all';const bkMo=new Set([0]);
+$('bkList').addEventListener('toggle',e=>{const d=e.target.dataset,k=d.t!==undefined?'b'+d.t:d.o!==undefined&&bf==='all'?+d.o:null;if(k!==null)bkMo[e.target.open?'add':'delete'](k)},true);
 function books(){
  const f=[['all','Tất cả'],...BG.map((g,n)=>[String(n),g]),['unread','Chưa đọc']];
  $('bkF').innerHTML=f.map(x=>`<button type="button" data-f="${x[0]}" aria-pressed="${bf===x[0]}">${x[1]}</button>`).join('');
@@ -6167,10 +6249,10 @@ function books(){
  const ok=b=>bf==='all'||(bf==='unread'?!S.books.includes(b.t):String(b.g)===bf);
  const cn=id=>(C.find(c=>c.id===id)||{}).n||'';
  $('bkList').innerHTML=BO.map((o,n)=>{const L=B.filter(b=>b.o===n+1&&ok(b));if(!L.length)return '';
-  return `<p class="bkh">${o}<span>${L.length} cuốn</span></p><div class="bkg">${L.map(b=>{const r=S.books.includes(b.t),ix=B.indexOf(b);
-   return `<article class="bk${r?' read':''}"><span class="tag">${BG[b.g]}</span><h3 lang="en">${b.t}</h3><p class="vi">Tạm dịch: ${b.v}</p><p class="by">${b.a}, ${b.y}</p><p class="idea">${b.i}</p>
-   ${(d=>d?`<details><summary>Đúc kết ${d.y.length} ý và ba việc làm ngay</summary>${dkHtml(d)}</details>`:`<details><summary>Đúc kết 4 ý và cách áp dụng</summary><ol>${b.p.map(x=>`<li>${x}</li>`).join('')}</ol><p class="ap"><b>Áp dụng ngay:</b> ${b.ap}</p></details>`)(DK.find(d=>d.t===b.t))}
-   <div class="foot"><a href="#${b.k}-${b.n||1}">Đọc kèm khóa: ${cn(b.k)}</a><button type="button" data-b="${ix}" aria-pressed="${r}">${r?'✓ Đã đọc':'Đánh dấu đã đọc'}</button></div></article>`}).join('')}</div>`}).join('')||'<p>Không còn cuốn nào trong mục này.</p>';
+  return `<details class="bks" data-o="${n}" ${bf!=='all'||bkMo.has(n)?'open':''}><summary class="bkh">${o}<span>${L.length} cuốn</span></summary><div class="bkg">${L.map(b=>{const r=S.books.includes(b.t),ix=B.indexOf(b);
+   return `<details class="bk${r?' read':''}" data-t="${ix}" ${bkMo.has('b'+ix)?'open':''}><summary><span><b lang="en">${r?'✓ ':''}${b.t}</b><small>${b.v==='Sách tiếng Việt'?'':b.v+'. '}${b.a}, ${b.y}</small></span></summary><p class="tag">${BG[b.g]}</p><p class="idea">${b.i}</p>
+   ${(d=>d?`<h3>Đúc kết ${d.y.length} ý và ba việc làm ngay</h3>${dkHtml(d)}`:`<h3>Đúc kết 4 ý và cách áp dụng</h3><ol>${b.p.map(x=>`<li>${x}</li>`).join('')}</ol><p class="ap"><b>Áp dụng ngay:</b> ${b.ap}</p>`)(DK.find(d=>d.t===b.t))}
+   <div class="foot"><a href="#${b.k}-${b.n||1}">Đọc kèm khóa: ${cn(b.k)}</a><button type="button" data-b="${ix}" aria-pressed="${r}">${r?'✓ Đã đọc':'Đánh dấu đã đọc'}</button></div></details>`}).join('')}</div></details>`}).join('')||'<p>Không còn cuốn nào trong mục này.</p>';
  $('bkList').querySelectorAll('[data-b]').forEach(bt=>bt.addEventListener('click',()=>{const t=B[+bt.dataset.b].t;S.books=S.books.includes(t)?S.books.filter(x=>x!==t):S.books.concat(t);save();books()}));
 }
 books();
@@ -6190,7 +6272,7 @@ C.forEach(c=>c.L.forEach((l,i)=>{if(l.mau)kAdd('Mẫu điền',l.t,c.n,`<pre cla
 C.forEach(c=>c.L.forEach((l,i)=>l.pts.forEach((p,j)=>kAdd('Ý trong bài học',p[0],'Từ bài: '+l.t,`<p>${p[1]}</p>`,{l:[c.id,i+1],id:'p|'+c.id+(i+1)+'-'+j}))));
 T.forEach(t=>kAdd('Thuật ngữ',t[0],t[1],''));
 const KC=[...KG,'Video mẫu','23 kênh','Mẫu điền','Ý trong bài học','Thuật ngữ'];
-let kf='',kn=12;
+let kf='',kn=8;
 function kho(){
  const raw=kw($('kq').value.normalize('NFC').toLowerCase()).trim(),ws=raw.split(' ').filter(Boolean),acc=fold(raw)!==raw,P=acc?'p':'pf',Q=acc?'q':'qf';
  const hit=KI.filter(x=>ws.every((w,i)=>x[Q].includes(' '+w+(i<ws.length-1?' ':''))));
@@ -6204,17 +6286,44 @@ function kho(){
   return `<details class="kc"><summary><span><em>${x.g}</em><b>${x.t}</b><small>${x.sum}</small></span></summary><div class="kb">${x.body}<div class="btns"><button class="b" type="button" data-s="${n}" aria-pressed="${sv}">${sv?'✓ Đã lưu':'Lưu'}</button>${x.cp?`<button class="b" type="button" data-c="${n}">Chép</button>`:''}${x.l?`<a class="b" href="#${x.l[0]}-${x.l[1]}">Học bài này</a>`:''}</div></div></details>`}).join('');
  $('kMore').hidden=R.length<=kn;
 }
-$('kq').addEventListener('input',()=>{kn=12;kho()});
-$('kF').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;kf=b.dataset.f;kn=12;kho();const a=[...$('kF').children].find(x=>x.dataset.f===kf);if(a)a.focus({preventScroll:true})});
+$('kq').addEventListener('input',()=>{kn=8;kho()});
+$('kF').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;kf=b.dataset.f;kn=8;kho();const a=[...$('kF').children].find(x=>x.dataset.f===kf);if(a)a.focus({preventScroll:true})});
 $('kMore').addEventListener('click',()=>{kn+=24;const o=[...$('kList').children].map(d=>d.open);kho();[...$('kList').children].forEach((d,i)=>{if(o[i])d.open=true})});
 $('kList').addEventListener('click',async e=>{const s=e.target.closest('[data-s]'),c=e.target.closest('[data-c]');
  if(s){const id=KI[+s.dataset.s].id,on=!S.kho.includes(id);S.kho=on?S.kho.concat(id):S.kho.filter(x=>x!==id);save();s.textContent=on?'✓ Đã lưu':'Lưu';s.setAttribute('aria-pressed',on);const b=[...$('kF').children].find(x=>x.dataset.f==='luu');if(b)b.textContent=`Đã lưu (${S.kho.length})`}
  if(c){try{await navigator.clipboard.writeText(KI[+c.dataset.c].cp);c.textContent='Đã chép'}catch(x){c.textContent='Không chép được'}setTimeout(()=>c.textContent='Chép',1600)}});
 kho();
-window.addEventListener('hashchange',()=>{if(setCur()){render();if(!quiet)$('lesson').scrollIntoView({block:'start'})}quiet=false});
-$('subCount').textContent=C.length+' khóa, '+TOTAL+' bài, xếp thành lộ trình '+LT.length+' bước. Mỗi bài đi qua 3 bước: căn bản để hiểu khái niệm, nguyên lý để hiểu vì sao, thực hành với các bước làm và mẫu dùng ngay.';
+// Mỗi mục là một màn riêng, chọn theo hash; nhớ chỗ đang lướt của từng mục
+const VW={'':'lo-trinh','lo-trinh':'lo-trinh','khoa-hoc':'khoa-hoc','kho-kien-thuc':'kho-kien-thuc','tu-dien':'kho-kien-thuc','tu-sach':'tu-sach','on-tap':'on-tap','the-on':'on-tap','xuong-hook':'on-tap'};
+const TEN={'lo-trinh':'Lộ trình','khoa-hoc':'Khóa học','kho-kien-thuc':'Tra cứu','tu-sach':'Tủ sách','on-tap':'Ôn tập'};
+const pos={};let view='';
+history.scrollRestoration='manual';
+window.addEventListener('scroll',()=>{if(view)pos[view]=scrollY},{passive:true});
+function show(v){
+ view='';document.body.dataset.view=v;
+ document.querySelectorAll('[data-v]').forEach(x=>x.hidden=x.dataset.v!==v);
+ const t=v==='bai'?'khoa-hoc':v;
+ $('tabs').querySelectorAll('a').forEach(x=>{if(x.hash==='#'+t)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});
+ document.title=(v==='bai'?course().L[curOf(course())].s:TEN[v])+' | Học Marketing & Content';
+}
+function route(){
+ const h=location.hash.slice(1),b=/^buoc-(\d+)$/.exec(h);
+ if(setCur()){show('bai');$('dsBai').open=moDs;moDs=false;render();scrollTo(0,0);view='bai';return}
+ const v=b?'lo-trinh':VW[h]||'lo-trinh';
+ show(v);
+ let el=null;
+ if(b){ltMo.add(+b[1]);roadmap();el=document.querySelector(`.ltb[data-b="${b[1]}"]`)}
+ else if(h==='tu-dien'){el=$('tu-dien');el.open=true}
+ else if(h==='the-on'||h==='xuong-hook')el=$(h);
+ if(el)el.scrollIntoView({block:'start'});else scrollTo(0,pos[v]||0);
+ view=v;
+}
+window.addEventListener('hashchange',route);
+$('dsBai').addEventListener('toggle',()=>{if(!$('dsBai').open)return;drawMap();const g=svg.querySelector(`.stop[data-i="${curOf(course())}"] .dot`),d=document.querySelector('.dsc');if(g)d.scrollTop=Math.max(0,+g.getAttribute('cy')-d.clientHeight/2)});
+$('tabs').addEventListener('click',e=>{const x=e.target.closest('a');if(x&&x.hash===location.hash)scrollTo(0,0)});
+$('subCount').textContent=C.length+' khóa, '+TOTAL+' bài, xếp thành '+LT.length+' bước. Bấm vào một bước để xem các bài.';
 $('bkH').textContent='Đúc kết từ '+B.length+' cuốn sách';
-setCur();render();card();hooks();
+setCur();render();card();hooks();route();
 }
 </script>
 </body>
