@@ -87,6 +87,8 @@ h1{font-size:clamp(32px,5vw,48px);line-height:1.05;letter-spacing:-.02em;font-we
 .bk summary{cursor:pointer;font-weight:600;color:var(--brown);min-height:32px}
 .bk ol{margin:6px 0 0;padding-left:20px}
 .bk li{margin:4px 0}
+.dk .ap{margin:10px 0 0;padding:10px 12px;background:var(--sand);border-radius:8px}
+.dk li,.bk details li{margin:6px 0}
 .bk .ap{margin:10px 0 0;padding:10px 12px;background:var(--sand);border-radius:8px}
 .bk .foot{margin-top:auto;padding-top:12px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;font-size:14px}
 .bk .foot button{font:inherit;font-size:14px;min-height:40px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
@@ -1284,6 +1286,45 @@ ap:'Trước khi duyệt kế hoạch, hỏi: mục tiêu này tăng số ngư�
 i:'Đổi cách nghĩ trước khi chọn việc để làm: năm nguyên tắc và 16 chương cho người kinh doanh không chuyên marketing.',
 p:['Nói với khách để kết nối và có ý nghĩa, không chỉ để bán.','Giữ chắc chiến lược, sẵn sàng đổi cách làm.','Danh sách khách, câu chuyện và lần cho thử là những thứ cửa hàng nhỏ làm được ngay.','Tạo giá trị cho khách và thu giá trị về phải đi thành một vòng.'],
 ap:'Chấm năm nguyên tắc từ 1 đến 5, mỗi điểm kèm một bằng chứng, rồi sửa điểm thấp nhất trong 30 ngày.'}
+];
+// Đúc kết từng cuốn trong khóa sach-growth. Thứ tự = chặng z. t khớp tên trong data-books.js; y:[ý, số bài]
+const DK=[
+{t:'Think Like a Marketer',n:'Tư duy marketing trong thời đại mới',m:'Đổi cách nghĩ trước, chọn việc để làm sau. Ai trong cửa hàng cũng đang làm marketing mỗi khi chạm vào khách.',
+y:[['Mỗi lần nói với khách, hãy cho họ một điều có ích kể cả khi họ chưa mua.',1],['Giữ chắc mình phục vụ ai và muốn được nhớ vì gì. Kênh và hình thức thì cứ đổi khi cần.',1],['Câu chuyện khách kể về bạn mới là thương hiệu lúc này. Đọc nó trước khi viết câu chuyện của mình.',2],['Khách khó thích thứ họ chưa từng thử. Cho thử có giới hạn, rồi nói rõ từ đâu bắt đầu tính tiền.',3],['Danh sách khách đã đồng ý nhận tin là tài sản của bạn. Ít mà đúng người thì hơn đông.',4],['Chọn vài cách làm và nuôi cho đều. Việc nào khách nhìn thấy lâu mà mình làm kém thì nên thuê.',4],['Hàng tốt vẫn cần có mặt đúng chỗ khách đang đứng.',5],['Một cuộc hỏi chuyện năm khách có thể tránh được một quyết định đắt tiền.',6],['Làm một mình thì kế hoạch phải vừa số giờ mình có.',7]],
+l:['Chấm năm nguyên tắc, sửa điểm thấp nhất trong 30 ngày.','Gom danh sách khách về một chỗ và chia theo bước.','Viết kế hoạch một trang vừa đúng số giờ mỗi tuần.'],
+c:'Đúc kết này dựa trên mục lục, năm nguyên tắc và bài viết của tác giả, chưa dựa trên nội dung từng chương.'},
+{t:'Growth Hacker Marketing',n:'Growth Hacker Marketing',m:'Marketing bắt đầu từ lúc làm ra món hàng và chạy thành vòng: khớp người cần, tìm nhóm đầu tiên, để khách kể, giữ khách rồi sửa tiếp.',
+y:[['Món không ai cần thì quảng cáo chỉ làm nhiều người thất vọng nhanh hơn.',8],['Hỏi khách điều gì đưa họ tới và điều gì khiến họ ngại giới thiệu. Hỏi xong phải sửa.',8],['Lúc đầu chỉ cần đúng nhóm nhỏ dễ thích nhất, ở đúng nơi họ hay trò chuyện.',9],['Khách bỏ uy tín của họ ra khi giới thiệu bạn, nên việc đó phải đáng và phải dễ.',10],['Tìm hành động đầu tiên mà người ở lại thường làm, rồi giúp người mới làm sớm.',11],['Giữ khách và sửa món hàng cũng là marketing.',11]],
+l:['Hỏi mười khách, sửa điều được nhắc nhiều nhất.','Chọn một nơi nhóm khách đầu tiên hay có mặt, làm thử với 10 tới 20 người.','Đếm bao nhiêu khách mới quay lại trong 60 ngày.'],
+c:'Đừng học theo chuyện tạo tài khoản giả cho đông. Các ví dụ phần lớn là phần mềm, cửa hàng nên lấy cách nghĩ.'},
+{t:'Hacking Growth',n:'Hacking Growth',m:'Tăng trưởng đến từ một nhịp làm việc đều: đọc số, gom ý, chọn, thử, ghi lại. Mỗi vòng sửa một chỗ trên đường đi của khách.',
+y:[['Người làm hàng, người bán và người đọc số cần nhìn chung một mục tiêu. Có một mình thì đội lần lượt từng mũ.',12],['Hỏi khách sẽ tiếc tới mức nào nếu không còn mua được. Từ khoảng 40% rất tiếc là dấu hiệu tốt để tăng tốc.',13],['Viết việc bán thành phép nhân để thấy chỗ yếu nhất, rồi chọn một con số chung.',14],['Chấm ý theo tác động, độ chắc, độ dễ. Ghi trước mức coi là đạt.',15],['Sửa câu nói đầu tiên trước khi mở thêm kênh.',16],['Bớt phiền phức cho khách thường dễ hơn làm họ muốn mua hơn.',17],['Xem khách theo nhóm cùng tháng thì mới thấy chỗ rò.',18],['Thử giá chậm và công bằng, luôn tính cùng số khách có thể mất.',19]],
+l:['Viết phép nhân của cửa hàng, khoanh phần yếu nhất.','Mỗi hai tuần chạy một phiếu thử có con số và ngày dừng.','Lập bảng khách theo tháng mua đầu tiên.'],
+c:'Mốc 40% là kinh nghiệm, chưa phải ngưỡng chắc chắn. Nhịp vài thử nghiệm mỗi tuần dành cho đội đông người.'},
+{t:'Traction',n:'Traction',m:'Nhiều nơi có hàng tốt mà vẫn thiếu khách. Hãy tìm khách song song với làm hàng, và chọn kênh bằng cách thử.',
+y:[['Dành khoảng nửa thời gian cho việc tìm khách ngay từ đầu.',20],['Đặt một mục tiêu có số và ngày. Việc nào không giúp tới đó thì gác lại.',20],['Nghĩ đủ 19 kênh, thử khoảng ba kênh cùng lúc, rồi dồn vào một kênh.',21],['Mỗi lần thử phải trả lời: một khách tốn bao nhiêu, còn bao nhiêu người, có đúng người không.',21],['Kênh trả tiền cho kết quả nhanh, nội dung và danh sách khách thì bền. Dùng cái nhanh để học.',22],['Nhờ sức người khác thì trước hết hỏi họ được gì.',23],['Kênh gặp mặt chậm hơn nhưng cho bạn nghe đúng lời khách nói.',24]],
+l:['Viết mỗi kênh một ý trong mười phút.','Thử ba kênh với cùng số tiền và số ngày.','So giá một khách rồi chọn một kênh cho 90 ngày.'],
+c:'Sách viết từ hơn mười năm trước. Giữ cách chọn và cách thử, còn thao tác trên từng nền tảng thì xem hướng dẫn mới.'},
+{t:'Lean Analytics',n:'Lean Analytics',m:'Một con số chỉ có ích khi nó làm bạn đổi việc đang làm. Mỗi lúc chọn một con số quan trọng nhất.',
+y:[['Con số tốt thì so được, dễ hiểu, thường là tỷ lệ và dẫn tới một việc cụ thể.',25],['Số cho biết bao nhiêu, lời khách kể cho biết vì sao. Cần cả hai.',25],['Hai thứ cùng tăng chưa chắc cái này gây ra cái kia. Muốn biết thì thử có nhóm so sánh.',25],['Vạch cần đạt phải có mức, có ngày và việc sẽ làm nếu không đạt.',26],['Dồn cho một số thì số khác dễ xấu đi, nên chọn sẵn một số canh chừng.',26],['Bán kiểu nào xem số đó: cửa hàng nhìn khách mua lại, thẻ tháng nhìn người rời đi.',27],['Khách chưa quay lại thì chưa nên đổ tiền kéo thêm khách.',28]],
+l:['Bỏ khỏi báo cáo những số không dẫn tới việc gì.','Chọn một con số và một vạch cho tháng này.','Tính tỷ lệ khách mua lại trong 90 ngày.'],
+c:'Mức chung của ngành trong sách là số năm 2013, ở nước ngoài. So với chính mình tháng trước có ích hơn.'},
+{t:'How Brands Grow',n:'How Brands Grow',m:'Thương hiệu lớn lên chủ yếu nhờ có thêm nhiều người mua. Muốn vậy phải dễ được nhớ tới và dễ mua.',
+y:[['Thương hiệu lớn hơn chủ yếu vì có nhiều người mua hơn. Khách của họ mua dày hơn chỉ một chút.',29],['Nhóm 20% mua nhiều nhất góp khoảng một nửa, không phải 80%. Người mua thưa đáng được để tâm.',30],['Khách của bạn cũng mua ở nơi khác, nhiều nhất là ở bên lớn. Đó là chuyện bình thường.',31],['Được nhớ ra đúng lúc cần quan trọng hơn việc người ta gật đầu nói có biết.',32],['Dễ mua gồm ba lớp: có mặt, dễ thấy, có món hợp.',33],['Giảm giá kéo số bán lên nhanh nhưng ít để lại lợi ích lâu dài.',34],['Nhất quán nhiều năm, làm mới câu chuyện mà giữ nguyên dấu hiệu.',34]],
+l:['Đếm số người mua khác nhau trong 12 tháng.','Nhờ một người lạ mua thử, ghi chỗ họ bị khựng.','Đặt mục tiêu quý theo số người mua lần đầu.'],
+c:'Quy luật khớp nhất với hàng mua đi mua lại. Dịch vụ thuê bao hoặc bán cho vài doanh nghiệp lớn thì giữ khách có thể đứng trước.'},
+{t:'Building Distinctive Brand Assets',n:'Dấu hiệu nhận ra và tình huống mua (Jenni Romaniuk)',m:'Để được nhận ra, cần vài dấu hiệu riêng dùng thật lâu. Để được nhớ tới, cần gắn tên mình với những lúc khách cần mua.',
+y:[['Việc chính của màu, hình, câu nói là gọi ra tên bạn. Ý nghĩa đẹp chỉ là phần thêm.',35],['Lúc mới, dấu hiệu luôn phải đi cùng tên.',35],['Đo hai thứ khi đã che tên: bao nhiêu người nhận ra, và họ có nhầm với bên khác không.',36],['Riêng mà ít người biết thì đáng đầu tư. Nhiều người biết mà lẫn thì khó gỡ.',36],['Người làm chán dấu hiệu trước khách rất lâu. Đừng đổi vì chán.',37],['Chọn tình huống mua theo ba điều: hay xảy ra, mình phục vụ được, chưa ai chiếm rõ.',38],['Mỗi bài một tình huống, có tên bạn ở trong đó.',38]],
+l:['Che tên ba bài đăng, hỏi năm người đó là của ai.','Chọn hai dấu hiệu để giữ ít nhất một năm.','Chọn ba tình huống mua, làm mỗi tình huống bốn bài.'],
+c:'Mốc 50% lấy từ nguồn thứ cấp, chỉ để định hướng. Phần tình huống mua lấy từ các báo cáo và sách khác của cùng tác giả.'},
+{t:'The Long and the Short of It',n:'The Long and the Short of It',m:'Marketing có hai việc: bán được hôm nay và dễ bán hơn vào ngày mai. Làm cả hai, đo cả hai.',
+y:[['Lời mời mua cho kết quả sớm. Việc xây thương hiệu hơn hẳn khi kéo dài từ ba năm.',39],['Thương hiệu mạnh giúp khách bớt mặc cả, nhưng giá thay đổi rất chậm.',39],['Nói với cả người chưa mua thì lớn lên tốt hơn chỉ nói với khách đang có.',40],['Lý trí giúp người sắp mua quyết định, cảm xúc giúp người chưa mua nhớ lâu.',40],['Nội dung khiến người ta kể lại cho nhau mang về nhiều hơn trên cùng số tiền.',41],['Có mặt nhiều hơn cỡ hiện tại của mình thì có xu hướng lớn lên.',41],['Khoảng 60 cho thương hiệu, 40 cho bán hàng là mức trung bình để bắt đầu, không phải luật cứng.',42],['Chỉ nhìn số ngắn hạn thì dễ chọn nhầm cách làm.',42]],
+l:['Đếm 20 bài gần nhất: bao nhiêu bài để bán, bao nhiêu bài để nhớ.','Chia lại giờ hoặc tiền cho quý tới.','Theo dõi thêm một số dài hạn: khách mới biết mình từ đâu, bao nhiêu đơn không cần mã giảm.'],
+c:'Dữ liệu từ các chiến dịch gửi dự giải ở Anh, giai đoạn 1980 tới 2010. Dùng để biết hướng, đừng dùng để dự báo.'},
+{t:'How Not to Plan',n:'How Not to Plan',m:'Nhiều kế hoạch hỏng vì những niềm tin nghe rất hợp lý. Kiểm từng niềm tin trước khi duyệt.',
+y:[['Khách của bạn không phải một nhóm riêng. Họ mua luân phiên nhiều nơi.',43],['Bên lấy mất khách của bạn thường là bên lớn nhất, kể cả khi trông không giống mình.',43],['Mục tiêu tăng lòng trung thành hay trượt. Tăng số người mua thường thực tế hơn.',43],['Khuyến mãi phải tính cả tháng sau đó mới biết được lời hay không.',44],['Nói theo cách dễ nhận ra có khi quan trọng hơn tìm một điểm khác biệt.',44],['Đổi vì số liệu, đừng đổi vì thấy chán.',44],['Im lặng cũng là một rủi ro.',44]],
+l:['Viết lại mục tiêu thành số người mua mới.','Tính lời lỗ của đợt giảm giá gần nhất trong hai tháng.','Chạy bảng kiểm trước khi duyệt kế hoạch.'],
+c:'Sách có 66 mục, phần này mới dựa trên tóm tắt của 8 mục.'}
 ];
 const L_SACH=[
 {s:'Quản trị marketing',z:0,bk:'Quản trị marketing (Marketing Management), Philip Kotler, bản dịch NXB Thống kê',t:'Quản trị marketing: nghĩ như một nhà quản trị',lead:'Cuốn sách dày nhất trong danh sách, nhưng cốt lõi chỉ có một ý: marketing là hiểu nhu cầu thật của khách rồi tổ chức cả doanh nghiệp để đáp ứng nó, có lãi.',
@@ -5994,6 +6035,7 @@ svg.addEventListener('click',pick);
 svg.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(e)}});
 
 function field(id,lab,val,type){return `<div><label for="${id}">${lab}</label><input type="${type||'number'}" min="0" id="${id}" value="${esc(val)}"></div>`}
+function dkHtml(d){return `<p class="idea"><b>Cả cuốn trong hai câu:</b> ${d.m}</p><ol>${d.y.map(x=>`<li>${x[0]} <a href="#sach-growth-${x[1]}">Bài&nbsp;${x[1]}</a></li>`).join('')}</ol><p class="ap"><b>Ba việc làm ngay:</b><br>${d.l.map((x,j)=>`${j+1}. ${x}`).join('<br>')}</p><p class="note"><b>Đọc cẩn thận:</b> ${d.c}</p>`}
 function lesson(){
  const c=course(),i=curOf(c),l=c.L[i],K=c.id+':'+i,N=c.L.length;
  const tbl=l.tbl?`<div class="scroll"><table class="stack${c.bl||l.lab?' lab':''}"><thead><tr>${l.tbl.slice(0,-1).map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${l.tbl[l.tbl.length-1].map(r=>`<tr>${r.map((x,k)=>`<td data-h="${esc(l.tbl[k])}">${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:'';
@@ -6018,6 +6060,7 @@ function lesson(){
   <p class="kicker">${c.n}, bài ${i+1} trên ${N}, chặng ${c.Z[l.z]}${stepOf(K)>=0?`. <a href="#lo-trinh">Bước ${stepOf(K)+1} trong lộ trình</a>`:''}</p><h2>${l.t}</h2><p class="lead">${l.lead}</p>${l.bk?`<p class="bkline">${c.bl||'Sách'}: ${l.bk}</p>${l.nt?`<p class="note">${l.nt}</p>`:''}`:''}
   <div class="stg" role="tablist" aria-label="Các bước học">${STG.map((s,k)=>`<button type="button" role="tab" data-s="${k}" aria-selected="${k===st}">${seen.includes(k)?'✓ ':''}${k+1}. ${s}</button>`).join('')}</div>
   ${body}
+  ${c.id==='sach-growth'&&DK[l.z]?`<details class="dk" ${i===N-1||c.L[i+1].z!==l.z?'open':''}><summary>Đúc kết cả cuốn: ${DK[l.z].n}</summary>${dkHtml(DK[l.z])}</details>`:''}
   <div class="btns">${st?`<button class="b" id="stPrev" type="button">Quay lại: ${STG[st-1]}</button>`:''}${nav}</div>
  </article>
  <aside>
@@ -6126,7 +6169,7 @@ function books(){
  $('bkList').innerHTML=BO.map((o,n)=>{const L=B.filter(b=>b.o===n+1&&ok(b));if(!L.length)return '';
   return `<p class="bkh">${o}<span>${L.length} cuốn</span></p><div class="bkg">${L.map(b=>{const r=S.books.includes(b.t),ix=B.indexOf(b);
    return `<article class="bk${r?' read':''}"><span class="tag">${BG[b.g]}</span><h3 lang="en">${b.t}</h3><p class="vi">Tạm dịch: ${b.v}</p><p class="by">${b.a}, ${b.y}</p><p class="idea">${b.i}</p>
-   <details><summary>Đúc kết 4 ý và cách áp dụng</summary><ol>${b.p.map(x=>`<li>${x}</li>`).join('')}</ol><p class="ap"><b>Áp dụng ngay:</b> ${b.ap}</p></details>
+   ${(d=>d?`<details><summary>Đúc kết ${d.y.length} ý và ba việc làm ngay</summary>${dkHtml(d)}</details>`:`<details><summary>Đúc kết 4 ý và cách áp dụng</summary><ol>${b.p.map(x=>`<li>${x}</li>`).join('')}</ol><p class="ap"><b>Áp dụng ngay:</b> ${b.ap}</p></details>`)(DK.find(d=>d.t===b.t))}
    <div class="foot"><a href="#${b.k}-${b.n||1}">Đọc kèm khóa: ${cn(b.k)}</a><button type="button" data-b="${ix}" aria-pressed="${r}">${r?'✓ Đã đọc':'Đánh dấu đã đọc'}</button></div></article>`}).join('')}</div>`}).join('')||'<p>Không còn cuốn nào trong mục này.</p>';
  $('bkList').querySelectorAll('[data-b]').forEach(bt=>bt.addEventListener('click',()=>{const t=B[+bt.dataset.b].t;S.books=S.books.includes(t)?S.books.filter(x=>x!==t):S.books.concat(t);save();books()}));
 }
